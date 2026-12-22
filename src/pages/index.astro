@@ -6,52 +6,53 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="Vitor Coimbra — Full-Stack Software Engineer"
   description="Engineering portfolio of Vitor Coimbra — Full-Stack Software Engineer building end-to-end web applications, secure REST & OAuth 2.0 backends, search integrations, and grounded AI systems."
   canonicalPath="/"
+  pageId="home"
 >
   <!-- HERO BAND -->
   <div class="hero-band">
     <div class="container hero-grid">
       <div class="hero">
-        <div class="eyebrow">Full-Stack Software Engineer · Web, Backend APIs &amp; Applied AI</div>
+        <div class="eyebrow" data-i18n="hero.eyebrow">Full-Stack Software Engineer · Web, Backend APIs &amp; Applied AI</div>
         <h1>Vitor Coimbra</h1>
-        <p class="hero-lead">
+        <p class="hero-lead" data-i18n="hero.lead">
           I build end-to-end web applications, reliable backend integrations, and grounded AI tools — combining clear business outcomes with clean architecture, security, and automated verification.
         </p>
         <div class="hero-actions">
-          <a class="btn-primary" href="#projects">Explore Case Studies ↓</a>
+          <a class="btn-primary" href="#projects" data-i18n="hero.cta">Explore Case Studies ↓</a>
           <div class="hero-contact-links">
             <a class="btn-outline" href="https://github.com/CoimbraVitor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a class="btn-outline" href="https://www.linkedin.com/in/coimbra-vitor/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a class="btn-outline" href="mailto:vitinhocoimbra81@gmail.com">Email ↗</a>
           </div>
         </div>
-        <p class="hero-location mono">Juiz de Fora, MG — Brazil</p>
+        <p class="hero-location mono" data-i18n="hero.location">Juiz de Fora, MG — Brazil</p>
       </div>
 
       <!-- VERIFIED SNAPSHOT -->
       <aside class="snapshot-panel" aria-label="Verified engineering highlights">
         <div class="snapshot-head mono">
-          <span>Verified Engineering Record</span>
+          <span data-i18n="snap.title">Verified Engineering Record</span>
           <span class="snapshot-status">
             <span class="ci-dot" aria-hidden="true"></span>
-            Prod &amp; CI
+            <span data-i18n="snap.status">Prod &amp; CI</span>
           </span>
         </div>
         <div class="snapshot-grid">
           <div class="stat-cell">
             <div class="stat-num"><span class="accent">-83%</span></div>
-            <div class="stat-desc">Deployment time cut (1 min → 10 s) leading Java 8 → 17 migration at NVOIP</div>
+            <div class="stat-desc" data-i18n="snap.s1">Deployment time cut (1 min → 10 s) leading Java 8 → 17 migration at NVOIP</div>
           </div>
           <div class="stat-cell">
             <div class="stat-num"><span class="accent">-30%</span></div>
-            <div class="stat-desc">Less client manual rework via Zapier &amp; Make REST API and webhook integrations</div>
+            <div class="stat-desc" data-i18n="snap.s2">Less client manual rework via Zapier &amp; Make REST API and webhook integrations</div>
           </div>
           <div class="stat-cell">
             <div class="stat-num">8,000</div>
-            <div class="stat-desc">Controlled Go benchmark samples proving gRPC 60.6–62.8% faster (p &lt; 0.0001)</div>
+            <div class="stat-desc" data-i18n="snap.s3">Controlled Go benchmark samples proving gRPC 60.6–62.8% faster (p &lt; 0.0001)</div>
           </div>
           <div class="stat-cell">
             <div class="stat-num"><span class="proof">75</span></div>
-            <div class="stat-desc">Automated unit tests, architecture CI gate &amp; 8 SQL RLS migrations on ViTrip</div>
+            <div class="stat-desc" data-i18n="snap.s4">Automated unit tests, architecture CI gate &amp; 8 SQL RLS migrations on ViTrip</div>
           </div>
         </div>
       </aside>
@@ -63,10 +64,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-kicker">01 / Featured Engineering Projects</div>
-          <h2 id="projects-heading" class="section-heading">Systems Built, Measured &amp; Documented</h2>
+          <div class="section-kicker" data-i18n="sec.projects.kicker">01 / Featured Engineering Projects</div>
+          <h2 id="projects-heading" class="section-heading" data-i18n="sec.projects.heading">Systems Built, Measured &amp; Documented</h2>
         </div>
-        <p class="section-note">
+        <p class="section-note" data-i18n="sec.projects.note">
           Public MIT repositories with automated GitHub Actions CI, clear problem summaries, and architecture trade-offs.
         </p>
       </div>
@@ -75,19 +76,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <article class="flagship-card">
         <div class="flagship-body">
           <div class="card-top">
-            <span class="badge-cat">Flagship · Live Demo</span>
-            <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span>75 Tests · arch:check CI</span>
+            <span class="badge-cat" data-i18n="vitrip.kicker">Flagship · Live Demo</span>
+            <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span><span data-i18n="vitrip.ci">75 Tests · arch:check CI</span></span>
           </div>
 
           <h3 class="card-title card-title-lg">
-            <a href="/projects/vitrip">ViTrip — Full-Stack AI Travel Companion PWA</a>
+            <a href="/projects/vitrip" data-i18n="vitrip.title">ViTrip — Full-Stack AI Travel Companion PWA</a>
           </h3>
 
-          <p class="card-desc">
+          <p class="card-desc" data-i18n="vitrip.desc">
             A mobile-first travel organizer that keeps itineraries, maps, and PDF booking confirmations readable even without internet access — paired with an AI assistant that answers strictly from your uploaded documents with source citations.
           </p>
 
-          <p class="card-tech-note">
+          <p class="card-tech-note" data-i18n-html="vitrip.tech">
             <strong style="color:var(--text);">Engineering depth:</strong> Hexagonal Architecture enforced by an automated CI boundary check (<code>npm run arch:check</code>), tenant-scoped <code>pgvector</code> RAG via local <code>unpdf</code> extraction, 8 SQL Row Level Security migrations, and AES-256-GCM encrypted BYOK credentials.
           </p>
 
@@ -103,82 +104,81 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
 
           <div class="card-actions" style="border-top:none;padding-top:4px;">
-            <a class="btn-primary btn-sm" href="/projects/vitrip">Read Case Study →</a>
-            <a class="btn-outline btn-sm" href="https://vi-trip.vercel.app/demo" target="_blank" rel="noopener noreferrer">Interactive Demo (No Login) ↗</a>
+            <a class="btn-primary btn-sm" href="/projects/vitrip" data-i18n="vitrip.cta.case">Read Case Study →</a>
+            <a class="btn-outline btn-sm" href="https://vi-trip.vercel.app/demo" target="_blank" rel="noopener noreferrer" data-i18n="vitrip.cta.demo">Interactive Demo (No Login) ↗</a>
             <a class="link-muted" href="https://github.com/CoimbraVitor/ViTrip" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </div>
 
         <div class="flagship-visual">
           <div class="visual-label mono">
-            <span>Hexagonal Boundary Architecture</span>
+            <span data-i18n="vitrip.diag.label">Hexagonal Boundary Architecture</span>
             <span>arch:check</span>
           </div>
 
-          <!-- Responsive HTML/CSS Architecture Diagram (crystal clear on desktop & 360px mobile) -->
           <div class="diagram-box" role="img" aria-label="ViTrip Hexagonal Architecture: Next.js PWA UI connected to Domain Core and Ports, backed by Supabase RLS, pgvector RAG, and AES-256-GCM BYOK adapters">
             <div class="diag-node">
-              <div class="diag-title">Next.js 15 App Router · Offline PWA</div>
-              <div class="diag-sub">React 19 · Leaflet Maps · Travel Wallet</div>
+              <div class="diag-title" data-i18n="vitrip.diag.n1.t">Next.js 15 App Router · Offline PWA</div>
+              <div class="diag-sub" data-i18n="vitrip.diag.n1.s">React 19 · Leaflet Maps · Travel Wallet</div>
             </div>
             <div class="diag-arrow" aria-hidden="true">↓</div>
             <div class="diag-node diag-node-core">
-              <div class="diag-title">Domain Core &amp; Ports (Pure TS)</div>
-              <div class="diag-sub">Zero framework imports · CI boundary gate</div>
+              <div class="diag-title" data-i18n="vitrip.diag.n2.t">Domain Core &amp; Ports (Pure TS)</div>
+              <div class="diag-sub" data-i18n="vitrip.diag.n2.s">Zero framework imports · CI boundary gate</div>
             </div>
             <div class="diag-arrow" aria-hidden="true">↓</div>
             <div class="diag-adapters">
               <div class="diag-node">
                 <div class="diag-title">Supabase RLS</div>
-                <div class="diag-sub">8 SQL migrations</div>
+                <div class="diag-sub" data-i18n="vitrip.diag.a1.s">8 SQL migrations</div>
               </div>
               <div class="diag-node">
                 <div class="diag-title">pgvector RAG</div>
-                <div class="diag-sub">unpdf + citations</div>
+                <div class="diag-sub" data-i18n="vitrip.diag.a2.s">unpdf + citations</div>
               </div>
               <div class="diag-node">
                 <div class="diag-title">BYOK Crypto</div>
-                <div class="diag-sub">AES-256-GCM</div>
+                <div class="diag-sub" data-i18n="vitrip.diag.a3.s">AES-256-GCM</div>
               </div>
             </div>
           </div>
 
           <div class="mini-specs mono">
             <div class="mini-spec">
-              <div class="mini-spec-k">Security</div>
+              <div class="mini-spec-k" data-i18n="vitrip.spec1.k">Security</div>
               <div class="mini-spec-v">RLS + BYOK</div>
             </div>
             <div class="mini-spec">
-              <div class="mini-spec-k">Test Suite</div>
-              <div class="mini-spec-v proof">75 passing</div>
+              <div class="mini-spec-k" data-i18n="vitrip.spec2.k">Test Suite</div>
+              <div class="mini-spec-v proof" data-i18n="vitrip.spec2.v">75 passing</div>
             </div>
             <div class="mini-spec">
-              <div class="mini-spec-k">Demo</div>
-              <div class="mini-spec-v">Zero-login</div>
+              <div class="mini-spec-k" data-i18n="vitrip.spec3.k">Demo</div>
+              <div class="mini-spec-v" data-i18n="vitrip.spec3.v">Zero-login</div>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- 3 SECONDARY PROJECTS (BALANCED 3-COL DESKTOP / 2-COL TABLET / 1-COL MOBILE) -->
+      <!-- 3 SECONDARY PROJECTS -->
       <div class="projects-subgrid">
         <!-- gRPC vs REST -->
         <article class="project-card">
           <div class="card-top">
-            <span class="badge-cat">Empirical Research</span>
-            <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span>CI Green</span>
+            <span class="badge-cat" data-i18n="grpc.kicker">Empirical Research</span>
+            <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span><span data-i18n="grpc.ci">CI Green</span></span>
           </div>
 
           <h3 class="card-title">
-            <a href="/projects/grpc-x-rest">gRPC vs. REST — Empirical Latency Benchmark</a>
+            <a href="/projects/grpc-x-rest" data-i18n="grpc.title">gRPC vs. REST — Empirical Latency Benchmark</a>
           </h3>
 
-          <p class="card-desc">
+          <p class="card-desc" data-i18n="grpc.desc">
             Data-backed study showing when binary APIs (gRPC) meaningfully outperform JSON REST APIs across real payload sizes — replacing assumptions with 8,000 controlled measurements.
           </p>
 
           <div class="card-visual-box mono">
-            <div class="visual-caption">100 KB – 4 MB Latency (p &lt; 0.0001)</div>
+            <div class="visual-caption" data-i18n="grpc.vis.cap">100 KB – 4 MB Latency (p &lt; 0.0001)</div>
             <div class="bench-row">
               <span>REST</span>
               <div class="bench-track"><div class="bench-bar-rest"></div></div>
@@ -199,7 +199,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
 
           <div class="card-actions">
-            <a class="link-accent" href="/projects/grpc-x-rest">Read Case Study →</a>
+            <a class="link-accent" href="/projects/grpc-x-rest" data-i18n="grpc.cta">Read Case Study →</a>
             <a class="link-muted" href="https://github.com/CoimbraVitor/grpc-x-rest" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </article>
@@ -207,23 +207,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <!-- Formula 1 Chatbot -->
         <article class="project-card">
           <div class="card-top">
-            <span class="badge-cat">Applied AI</span>
-            <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span>CI Green</span>
+            <span class="badge-cat" data-i18n="f1.kicker">Applied AI</span>
+            <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span><span data-i18n="f1.ci">CI Green</span></span>
           </div>
 
           <h3 class="card-title">
-            <a href="/projects/formula1-chatbot">Formula 1 Hybrid AI Chatbot</a>
+            <a href="/projects/formula1-chatbot" data-i18n="f1.title">Formula 1 Hybrid AI Chatbot</a>
           </h3>
 
-          <p class="card-desc">
+          <p class="card-desc" data-i18n="f1.desc">
             Motorsport assistant that answers exact race statistics from structured telemetry files instead of letting an LLM guess — reserving the local language model for open-ended questions.
           </p>
 
           <div class="card-visual-box mono">
-            <div class="visual-caption">Hybrid Query Routing</div>
+            <div class="visual-caption" data-i18n="f1.vis.cap">Hybrid Query Routing</div>
             <div class="flow-pills">
-              <span class="flow-node">Exact Stats → FastF1/Parquet</span>
-              <span class="flow-node flow-node-accent">Open Q&amp;A → Qwen2.5-1.5B</span>
+              <span class="flow-node" data-i18n="f1.vis.n1">Exact Stats → FastF1/Parquet</span>
+              <span class="flow-node flow-node-accent" data-i18n="f1.vis.n2">Open Q&amp;A → Qwen2.5-1.5B</span>
             </div>
           </div>
 
@@ -236,7 +236,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
 
           <div class="card-actions">
-            <a class="link-accent" href="/projects/formula1-chatbot">Read Case Study →</a>
+            <a class="link-accent" href="/projects/formula1-chatbot" data-i18n="f1.cta">Read Case Study →</a>
             <a class="link-muted" href="https://github.com/CoimbraVitor/formula1_chatbot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </article>
@@ -244,24 +244,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <!-- Tonin Burguer -->
         <article class="project-card">
           <div class="card-top">
-            <span class="badge-cat">Java Architecture</span>
-            <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span>JUnit 5 CI</span>
+            <span class="badge-cat" data-i18n="gof.kicker">Java Architecture</span>
+            <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span><span data-i18n="gof.ci">JUnit 5 CI</span></span>
           </div>
 
           <h3 class="card-title">
-            <a href="/projects/hamburgueria">Tonin Burguer — 23 GoF Design Patterns</a>
+            <a href="/projects/hamburgueria" data-i18n="gof.title">Tonin Burguer — 23 GoF Design Patterns</a>
           </h3>
 
-          <p class="card-desc">
+          <p class="card-desc" data-i18n="gof.desc">
             Complete Java reference applying all 23 classic Gang of Four patterns inside one cohesive ordering system — paired with automated tests and candid notes on when simpler code is better.
           </p>
 
           <div class="card-visual-box mono">
-            <div class="visual-caption">Verified Pattern Coverage</div>
+            <div class="visual-caption" data-i18n="gof.vis.cap">Verified Pattern Coverage</div>
             <div class="gof-grid">
-              <span class="gof-pill">5 Creational</span>
-              <span class="gof-pill">7 Structural</span>
-              <span class="gof-pill">11 Behavioral</span>
+              <span class="gof-pill" data-i18n="gof.p1">5 Creational</span>
+              <span class="gof-pill" data-i18n="gof.p2">7 Structural</span>
+              <span class="gof-pill" data-i18n="gof.p3">11 Behavioral</span>
             </div>
           </div>
 
@@ -274,7 +274,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
 
           <div class="card-actions">
-            <a class="link-accent" href="/projects/hamburgueria">Read Case Study →</a>
+            <a class="link-accent" href="/projects/hamburgueria" data-i18n="gof.cta">Read Case Study →</a>
             <a class="link-muted" href="https://github.com/CoimbraVitor/hamburgueria" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </article>
@@ -287,10 +287,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-kicker">02 / Selected Production Impact</div>
-          <h2 id="impact-heading" class="section-heading">Production Systems &amp; Measurable Outcomes</h2>
+          <div class="section-kicker" data-i18n="sec.impact.kicker">02 / Selected Production Impact</div>
+          <h2 id="impact-heading" class="section-heading" data-i18n="sec.impact.heading">Production Systems &amp; Measurable Outcomes</h2>
         </div>
-        <p class="section-note">
+        <p class="section-note" data-i18n="sec.impact.note">
           Real production contributions across corporate web platforms and cloud telephony (VoIP) APIs.
         </p>
       </div>
@@ -300,22 +300,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <article class="impact-card">
           <div class="impact-header">
             <div>
-              <h3 class="impact-role">Software Engineer</h3>
+              <h3 class="impact-role" data-i18n="levty.role">Software Engineer</h3>
               <div class="impact-org">LEVTY</div>
             </div>
-            <span class="impact-date mono">Aug 2025 – Present</span>
+            <span class="impact-date mono" data-i18n="levty.date">Aug 2025 – Present</span>
           </div>
-          <p class="impact-summary">
+          <p class="impact-summary" data-i18n="levty.summary">
             End-to-end delivery of corporate web applications — bridging requirements alignment with clients and leadership through production release.
           </p>
           <ul class="impact-list">
-            <li>
+            <li data-i18n-html="levty.b1">
               Develop, evolve, and maintain interactive enterprise web interfaces using <strong style="color:var(--text);">JavaScript and React</strong>.
             </li>
-            <li>
+            <li data-i18n-html="levty.b2">
               Design and integrate <strong style="color:var(--text);">REST APIs</strong> connecting internal business workflows with external corporate services.
             </li>
-            <li>
+            <li data-i18n-html="levty.b3">
               Implement and tune <strong style="color:var(--text);">Elasticsearch</strong> indexing and search pipelines for fast, reliable operational queries.
             </li>
           </ul>
@@ -331,25 +331,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <article class="impact-card">
           <div class="impact-header">
             <div>
-              <h3 class="impact-role">Backend Developer</h3>
+              <h3 class="impact-role" data-i18n="nvoip.role">Backend Developer</h3>
               <div class="impact-org">NVOIP</div>
             </div>
-            <span class="impact-date mono">Jul 2024 – Aug 2025</span>
+            <span class="impact-date mono" data-i18n="nvoip.date">Jul 2024 – Aug 2025</span>
           </div>
-          <p class="impact-summary">
+          <p class="impact-summary" data-i18n="nvoip.summary">
             Cloud telephony (VoIP) platform providing voice and messaging APIs at production scale.
           </p>
           <ul class="impact-list">
-            <li>
+            <li data-i18n-html="nvoip.b1">
               <strong style="color:var(--text);">Faster Releases:</strong> led the structural Java 8 → Java 17 upgrade, reducing deployment time by <span class="hl">83% (1 min → 10 s)</span>.
             </li>
-            <li>
+            <li data-i18n-html="nvoip.b2">
               <strong style="color:var(--text);">Centralized Security:</strong> architected an OAuth 2.0 / JWT Authorization Server using Spring Security &amp; Spring Authorization Server with refresh-token policies across services.
             </li>
-            <li>
+            <li data-i18n-html="nvoip.b3">
               <strong style="color:var(--text);">Automated Client Workflows:</strong> led Zapier and Make REST API / webhook integrations, cutting client operational rework by <span class="hl">30%</span>.
             </li>
-            <li>
+            <li data-i18n-html="nvoip.b4">
               <strong style="color:var(--text);">Multi-Channel Billing:</strong> evolved the subscription engine to support <strong style="color:var(--text);">PIX, boleto, and credit card (Cielo)</strong> with Clean Code, SOLID, MySQL, and PostgreSQL.
             </li>
           </ul>
@@ -370,17 +370,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-kicker">03 / Core Stack &amp; Education</div>
-          <h2 id="stack-heading" class="section-heading">Technologies &amp; Engineering Practices</h2>
+          <div class="section-kicker" data-i18n="sec.stack.kicker">03 / Core Stack &amp; Education</div>
+          <h2 id="stack-heading" class="section-heading" data-i18n="sec.stack.heading">Technologies &amp; Engineering Practices</h2>
         </div>
-        <p class="section-note">
+        <p class="section-note" data-i18n="sec.stack.note">
           Core tools used daily in production systems and verified public projects.
         </p>
       </div>
 
       <div class="stack-grid">
         <div class="stack-card">
-          <h3 class="stack-card-title mono">Backend &amp; Security</h3>
+          <h3 class="stack-card-title mono" data-i18n="stack.c1">Backend &amp; Security</h3>
           <div class="tag-row">
             <span class="tag">Java (8 &amp; 17)</span>
             <span class="tag">Spring Boot</span>
@@ -397,7 +397,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <div class="stack-card">
-          <h3 class="stack-card-title mono">Frontend &amp; Full-Stack</h3>
+          <h3 class="stack-card-title mono" data-i18n="stack.c2">Frontend &amp; Full-Stack</h3>
           <div class="tag-row">
             <span class="tag">TypeScript</span>
             <span class="tag">JavaScript</span>
@@ -410,7 +410,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <div class="stack-card">
-          <h3 class="stack-card-title mono">Applied AI &amp; Engineering Practices</h3>
+          <h3 class="stack-card-title mono" data-i18n="stack.c3">Applied AI &amp; Engineering Practices</h3>
           <div class="tag-row">
             <span class="tag">RAG (pgvector)</span>
             <span class="tag">Structured LLM Outputs (Zod / Gemini)</span>
@@ -427,12 +427,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       <div class="edu-bar">
         <div>
-          <h3 class="edu-title">B.S. in Software Engineering — Uniacademia</h3>
-          <p class="edu-desc">
+          <h3 class="edu-title" data-i18n="edu.title">B.S. in Software Engineering — Uniacademia</h3>
+          <p class="edu-desc" data-i18n-html="edu.desc">
             Focus on software architecture, requirements engineering, databases, algorithms, software quality, and empirical API performance research (<code>gRPC vs. REST</code>).
           </p>
         </div>
-        <span class="impact-date mono">2023 – 2027 (Expected)</span>
+        <span class="impact-date mono" data-i18n="edu.date">2023 – 2027 (Expected)</span>
       </div>
     </div>
   </section>

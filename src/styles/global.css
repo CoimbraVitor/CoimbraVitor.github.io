@@ -159,7 +159,7 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
 }
 
 .brand {
@@ -194,11 +194,11 @@ code {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
   font-size: 13.5px;
   font-weight: 500;
   color: var(--text-2);
-  flex-shrink: 0;
+  margin-left: auto;
 }
 
 .site-nav a {
@@ -210,13 +210,20 @@ code {
   color: var(--text);
 }
 
-.theme-toggle {
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.control-btn {
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text-2);
   border-radius: var(--radius);
   height: 34px;
-  min-width: 34px;
+  min-width: 38px;
   padding: 0 10px;
   flex-shrink: 0;
   display: inline-flex;
@@ -225,11 +232,12 @@ code {
   gap: 6px;
   font-family: var(--font-mono);
   font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
   transition: border-color var(--t), color var(--t);
 }
 
-.theme-toggle:hover {
+.control-btn:hover {
   border-color: var(--border-strong);
   color: var(--text);
 }
@@ -1274,13 +1282,18 @@ code {
   }
 
   .header-inner {
-    min-height: 56px;
-    gap: 8px;
+    min-height: 52px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    column-gap: 10px;
   }
 
   .brand {
-    font-size: 14px;
-    gap: 7px;
+    font-size: 14.5px;
+    gap: 8px;
+    order: 1;
   }
 
   .brand-mark {
@@ -1292,16 +1305,32 @@ code {
     font-size: 10.5px;
   }
 
+  .header-controls {
+    order: 2;
+    gap: 6px;
+  }
+
   .site-nav {
-    gap: 11px;
-    font-size: 12.5px;
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-subtle);
+    justify-content: flex-start;
+    gap: 20px;
+    font-size: 13px;
+  }
+
+  .control-btn {
+    height: 32px;
+    min-width: 36px;
+    padding: 0 8px;
+    font-size: 11.5px;
   }
 
   .theme-toggle {
-    width: 32px;
-    height: 32px;
     min-width: 32px;
-    padding: 0;
+    padding: 0 8px;
   }
 
   .theme-toggle-text {
@@ -1420,12 +1449,12 @@ code {
 /* Very Small Phones (<= 390px) */
 @media (max-width: 390px) {
   .brand-name {
-    font-size: 13.5px;
+    font-size: 14px;
   }
 
   .site-nav {
-    gap: 9px;
-    font-size: 12px;
+    gap: 18px;
+    font-size: 12.5px;
   }
 
   .mini-spec {
@@ -1452,10 +1481,6 @@ code {
 
 /* Ultra-narrow (<= 350px) */
 @media (max-width: 350px) {
-  .brand-name {
-    display: none;
-  }
-
   .mini-specs,
   .snapshot-grid {
     grid-template-columns: 1fr;

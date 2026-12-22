@@ -7,36 +7,37 @@ import CaseStudyNav from '../../components/CaseStudyNav.astro';
   title="ViTrip Case Study — Vitor Coimbra"
   description="Architecture, security, and RAG engineering case study for ViTrip: Full-Stack AI Travel Companion PWA with Hexagonal Architecture, Supabase pgvector, AES-256-GCM BYOK, and 75 automated tests."
   canonicalPath="/projects/vitrip"
+  pageId="vitrip"
 >
   <article class="container">
     <div class="cs-shell">
-      <a class="cs-back mono" href="/#projects">← Back to featured projects</a>
+      <a class="cs-back mono" href="/#projects" data-i18n="cs.back">← Back to featured projects</a>
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-        <span class="badge-cat">Flagship Case Study</span>
-        <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span>75 Unit Tests · arch:check CI</span>
+        <span class="badge-cat" data-i18n="badge.cat">Flagship Case Study</span>
+        <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span><span data-i18n="badge.ci">75 Unit Tests · arch:check CI</span></span>
       </div>
 
-      <h1 class="cs-title">ViTrip — Full-Stack AI Travel Companion PWA</h1>
-      <p class="cs-lead">
+      <h1 class="cs-title" data-i18n="title">ViTrip — Full-Stack AI Travel Companion PWA</h1>
+      <p class="cs-lead" data-i18n="lead">
         A mobile-first travel organizer that keeps itineraries, maps, and PDF vouchers readable offline — paired with a citation-backed AI assistant grounded strictly in each user's trip documents.
       </p>
 
       <div class="cs-meta">
         <div class="cs-meta-cell">
-          <div class="cs-meta-k mono">Architecture</div>
-          <div class="cs-meta-v">Hexagonal + arch:check</div>
+          <div class="cs-meta-k mono" data-i18n="m1.k">Architecture</div>
+          <div class="cs-meta-v" data-i18n="m1.v">Hexagonal + arch:check</div>
         </div>
         <div class="cs-meta-cell">
-          <div class="cs-meta-k mono">Verification</div>
-          <div class="cs-meta-v mono proof">75 unit tests · CI green</div>
+          <div class="cs-meta-k mono" data-i18n="m2.k">Verification</div>
+          <div class="cs-meta-v mono proof" data-i18n="m2.v">75 unit tests · CI green</div>
         </div>
         <div class="cs-meta-cell">
-          <div class="cs-meta-k mono">Security</div>
-          <div class="cs-meta-v">8 SQL RLS + AES-256-GCM</div>
+          <div class="cs-meta-k mono" data-i18n="m3.k">Security</div>
+          <div class="cs-meta-v" data-i18n="m3.v">8 SQL RLS + AES-256-GCM</div>
         </div>
         <div class="cs-meta-cell">
-          <div class="cs-meta-k mono">Live &amp; Code</div>
+          <div class="cs-meta-k mono" data-i18n="m4.k">Live &amp; Code</div>
           <div class="cs-meta-v" style="display:flex;gap:12px;">
             <a class="link-accent" href="https://vi-trip.vercel.app/demo" target="_blank" rel="noopener noreferrer">Demo ↗</a>
             <a class="link-muted" href="https://github.com/CoimbraVitor/ViTrip" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -45,103 +46,103 @@ import CaseStudyNav from '../../components/CaseStudyNav.astro';
       </div>
 
       <section class="cs-section">
-        <h2>1. Context &amp; Problem</h2>
-        <p>
+        <h2 data-i18n="s1.h">1. Context &amp; Problem</h2>
+        <p data-i18n="s1.p1">
           During international trips, travelers juggle flight confirmations, hotel PDFs, and daily itineraries across emails and messaging apps — often needing exact check-in codes or booking numbers inside airports or border queues with poor signal.
         </p>
-        <p>
+        <p data-i18n-html="s1.p2">
           Typical AI wrappers fall short in three real ways: they break offline, mix or hallucinate booking details when document search is not tightly scoped, and tangle UI/database SDK calls directly inside core business rules. ViTrip was engineered to solve all three with verifiable guardrails and a zero-login interactive demo (<a class="link-accent" href="https://vi-trip.vercel.app/demo" target="_blank" rel="noopener noreferrer">vi-trip.vercel.app/demo</a>) that requires zero tokens to evaluate.
         </p>
       </section>
 
       <section class="cs-section">
-        <h2>2. Architecture &amp; Key Decisions</h2>
-        <p>
+        <h2 data-i18n="s2.h">2. Architecture &amp; Key Decisions</h2>
+        <p data-i18n-html="s2.p1">
           ViTrip applies <strong>Hexagonal Architecture (Ports &amp; Adapters)</strong> so business rules remain pure TypeScript with zero imports from Next.js, Supabase, or Gemini SDKs. Rather than relying on manual code reviews alone, an automated boundary check (<code>npm run arch:check</code>) runs in CI and blocks any PR that violates layer boundaries.
         </p>
 
         <div class="diagram-box" style="margin:18px 0;" role="img" aria-label="Detailed ViTrip Hexagonal Architecture diagram showing App Router and PWA Service Worker calling Domain Core and Ports, connected to Supabase RLS, pgvector RAG, and AES-256-GCM BYOK adapters">
           <div class="diag-node">
-            <div class="diag-title">Inbound Layer: Next.js 15 App Router · React 19 · Leaflet · Offline PWA Travel Wallet</div>
-            <div class="diag-sub">Mobile-first UI + Service Worker offline document access</div>
+            <div class="diag-title" data-i18n="d.n1.t">Inbound Layer: Next.js 15 App Router · React 19 · Leaflet · Offline PWA Travel Wallet</div>
+            <div class="diag-sub" data-i18n="d.n1.s">Mobile-first UI + Service Worker offline document access</div>
           </div>
           <div class="diag-arrow" aria-hidden="true">↓</div>
           <div class="diag-node diag-node-core">
-            <div class="diag-title">Domain Core &amp; Application Ports (Pure TypeScript)</div>
-            <div class="diag-sub">Enforced in CI via npm run arch:check — zero outward framework imports</div>
+            <div class="diag-title" data-i18n="d.n2.t">Domain Core &amp; Application Ports (Pure TypeScript)</div>
+            <div class="diag-sub" data-i18n="d.n2.s">Enforced in CI via npm run arch:check — zero outward framework imports</div>
           </div>
           <div class="diag-arrow" aria-hidden="true">↓</div>
           <div class="diag-adapters">
             <div class="diag-node">
               <div class="diag-title">Supabase PostgreSQL</div>
-              <div class="diag-sub">Auth + 8 SQL RLS migrations</div>
+              <div class="diag-sub" data-i18n="d.a1.s">Auth + 8 SQL RLS migrations</div>
             </div>
             <div class="diag-node">
-              <div class="diag-title">Scoped pgvector RAG</div>
-              <div class="diag-sub">unpdf → match_document_chunks</div>
+              <div class="diag-title" data-i18n="d.a2.t">Scoped pgvector RAG</div>
+              <div class="diag-sub" data-i18n="d.a2.s">unpdf → match_document_chunks</div>
             </div>
             <div class="diag-node">
-              <div class="diag-title">BYOK &amp; Gemini Adapter</div>
-              <div class="diag-sub">AES-256-GCM + idempotency</div>
+              <div class="diag-title" data-i18n="d.a3.t">BYOK &amp; Gemini Adapter</div>
+              <div class="diag-sub" data-i18n="d.a3.s">AES-256-GCM + idempotency</div>
             </div>
           </div>
         </div>
 
         <ul class="cs-list">
-          <li>
+          <li data-i18n-html="s2.b1">
             <strong>Grounded PDF RAG with Tenant Isolation:</strong> uploaded vouchers are extracted locally using <code>unpdf</code>, chunked, embedded, and queried via <code>match_document_chunks</code> filtered strictly by both <code>trip_id</code> and <code>user_id</code>. Responses include explicit citations to prevent hallucinated reservation details.
           </li>
-          <li>
+          <li data-i18n-html="s2.b2">
             <strong>Real Data Security (RLS + BYOK):</strong> database access is protected by Row Level Security across 8 versioned SQL migrations. Bring-Your-Own-Key (BYOK) Gemini credentials are encrypted at rest with <strong>AES-256-GCM</strong> alongside idempotency guards on write flows.
           </li>
-          <li>
+          <li data-i18n-html="s2.b3">
             <strong>Offline-First Travel Wallet:</strong> a Service Worker PWA layer caches trip itineraries and key voucher details so travelers can read essential info without mobile roaming.
           </li>
         </ul>
 
         <div class="callout">
-          <div class="callout-title">Key Trade-off</div>
-          <p style="margin-bottom:0;">
+          <div class="callout-title" data-i18n="tradeoff.t">Key Trade-off</div>
+          <p style="margin-bottom:0;" data-i18n="tradeoff.p">
             Enforcing Hexagonal boundaries adds extra adapter boilerplate compared to calling Supabase directly inside Server Components. The trade-off pays off immediately: domain logic runs cleanly under fast unit tests (75 tests without spinning up a database) and prevents vendor lock-in.
           </p>
         </div>
       </section>
 
       <section class="cs-section">
-        <h2>3. Verification &amp; Proof</h2>
+        <h2 data-i18n="s3.h">3. Verification &amp; Proof</h2>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Verification Layer</th>
-                <th>Implementation</th>
-                <th>Proof</th>
+                <th data-i18n="th1">Verification Layer</th>
+                <th data-i18n="th2">Implementation</th>
+                <th data-i18n="th3">Proof</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Architecture Boundaries</td>
-                <td>Automated import graph checker (<code>npm run arch:check</code>)</td>
-                <td class="mono proof-text">CI Enforced</td>
+                <td data-i18n="r1.c1">Architecture Boundaries</td>
+                <td data-i18n-html="r1.c2">Automated import graph checker (<code>npm run arch:check</code>)</td>
+                <td class="mono proof-text" data-i18n="r1.c3">CI Enforced</td>
               </tr>
               <tr>
-                <td>Tenant Data Isolation</td>
-                <td>PostgreSQL Row Level Security policies</td>
-                <td class="mono proof-text">8 SQL Migrations</td>
+                <td data-i18n="r2.c1">Tenant Data Isolation</td>
+                <td data-i18n="r2.c2">PostgreSQL Row Level Security policies</td>
+                <td class="mono proof-text" data-i18n="r2.c3">8 SQL Migrations</td>
               </tr>
               <tr>
-                <td>Secret Encryption</td>
-                <td>BYOK credentials encrypted at rest via AES-256-GCM + idempotency</td>
-                <td class="mono proof-text">Verified in Tests</td>
+                <td data-i18n="r3.c1">Secret Encryption</td>
+                <td data-i18n="r3.c2">BYOK credentials encrypted at rest via AES-256-GCM + idempotency</td>
+                <td class="mono proof-text" data-i18n="r3.c3">Verified in Tests</td>
               </tr>
               <tr>
-                <td>Automated Test Suite</td>
-                <td>Unit tests across domain rules, RAG formatting, and crypto utilities</td>
-                <td class="mono proof-text">75 Tests Passing</td>
+                <td data-i18n="r4.c1">Automated Test Suite</td>
+                <td data-i18n="r4.c2">Unit tests across domain rules, RAG formatting, and crypto utilities</td>
+                <td class="mono proof-text" data-i18n="r4.c3">75 Tests Passing</td>
               </tr>
               <tr>
-                <td>Interactive Evaluation</td>
-                <td>Full demo experience without sign-up or LLM token spend</td>
+                <td data-i18n="r5.c1">Interactive Evaluation</td>
+                <td data-i18n="r5.c2">Full demo experience without sign-up or LLM token spend</td>
                 <td class="mono"><a class="link-accent" href="https://vi-trip.vercel.app/demo" target="_blank" rel="noopener noreferrer">vi-trip.vercel.app/demo ↗</a></td>
               </tr>
             </tbody>
@@ -166,6 +167,7 @@ import CaseStudyNav from '../../components/CaseStudyNav.astro';
         demoUrl="https://vi-trip.vercel.app/demo"
         nextHref="/projects/grpc-x-rest"
         nextTitle="gRPC vs. REST Benchmark"
+        nextI18nKey="cs.next.grpc"
       />
     </div>
   </article>

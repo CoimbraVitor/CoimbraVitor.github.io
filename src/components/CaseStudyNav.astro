@@ -4,24 +4,25 @@ interface Props {
   demoUrl?: string;
   nextHref: string;
   nextTitle: string;
+  nextI18nKey: string;
 }
 
-const { repoUrl, demoUrl, nextHref, nextTitle } = Astro.props;
+const { repoUrl, demoUrl, nextHref, nextTitle, nextI18nKey } = Astro.props;
 ---
 
 <nav class="cs-nav-footer" aria-label="Case study links and navigation">
   <div style="display:flex;flex-wrap:wrap;gap:10px;">
     {demoUrl && (
-      <a class="btn-primary btn-sm" href={demoUrl} target="_blank" rel="noopener noreferrer">
+      <a class="btn-primary btn-sm" href={demoUrl} target="_blank" rel="noopener noreferrer" data-i18n="cs.demo">
         Interactive Demo ↗
       </a>
     )}
-    <a class="btn-outline btn-sm" href={repoUrl} target="_blank" rel="noopener noreferrer">
+    <a class="btn-outline btn-sm" href={repoUrl} target="_blank" rel="noopener noreferrer" data-i18n="cs.source">
       View Source on GitHub ↗
     </a>
   </div>
 
-  <a class="link-accent mono" style="font-size:13px;" href={nextHref}>
+  <a class="link-accent mono" style="font-size:13px;" href={nextHref} data-i18n={nextI18nKey}>
     Next Case Study: {nextTitle} →
   </a>
 </nav>

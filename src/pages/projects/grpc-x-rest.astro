@@ -7,61 +7,62 @@ import CaseStudyNav from '../../components/CaseStudyNav.astro';
   title="gRPC vs. REST Benchmark Case Study — Vitor Coimbra"
   description="Controlled empirical latency benchmark (8,000 observations) comparing gRPC (HTTP/2 + Protobuf) and REST (HTTP/1.1 + JSON) in Go 1.24 with Python statistical validation."
   canonicalPath="/projects/grpc-x-rest"
+  pageId="grpc"
 >
   <article class="container">
     <div class="cs-shell">
-      <a class="cs-back mono" href="/#projects">← Back to featured projects</a>
+      <a class="cs-back mono" href="/#projects" data-i18n="cs.back">← Back to featured projects</a>
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-        <span class="badge-cat">Empirical Systems Research</span>
-        <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span>go vet · go build · py_compile CI</span>
+        <span class="badge-cat" data-i18n="badge.cat">Empirical Systems Research</span>
+        <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span><span data-i18n="badge.ci">go vet · go build · py_compile CI</span></span>
       </div>
 
-      <h1 class="cs-title">gRPC vs. REST — Empirical Latency Benchmark</h1>
-      <p class="cs-lead">
+      <h1 class="cs-title" data-i18n="title">gRPC vs. REST — Empirical Latency Benchmark</h1>
+      <p class="cs-lead" data-i18n="lead">
         A controlled Go 1.24 experiment collecting 8,000 high-resolution latency observations across 1 KB to 4 MB payloads to measure — rather than assume — when gRPC outperforms REST.
       </p>
 
       <div class="cs-meta">
         <div class="cs-meta-cell">
-          <div class="cs-meta-k mono">Sample Size</div>
-          <div class="cs-meta-v mono">8,000 valid runs</div>
+          <div class="cs-meta-k mono" data-i18n="m1.k">Sample Size</div>
+          <div class="cs-meta-v mono" data-i18n="m1.v">8,000 valid runs</div>
         </div>
         <div class="cs-meta-cell">
-          <div class="cs-meta-k mono">Latency Reduction</div>
-          <div class="cs-meta-v mono" style="color:var(--accent);">-60.6% to -62.8%</div>
+          <div class="cs-meta-k mono" data-i18n="m2.k">Latency Reduction</div>
+          <div class="cs-meta-v mono" style="color:var(--accent);" data-i18n="m2.v">-60.6% to -62.8%</div>
         </div>
         <div class="cs-meta-cell">
-          <div class="cs-meta-k mono">Payload Savings</div>
-          <div class="cs-meta-v mono">29% – 30% smaller</div>
+          <div class="cs-meta-k mono" data-i18n="m3.k">Payload Savings</div>
+          <div class="cs-meta-v mono" data-i18n="m3.v">29% – 30% smaller</div>
         </div>
         <div class="cs-meta-cell">
-          <div class="cs-meta-k mono">Verification</div>
-          <div class="cs-meta-v mono proof">p &lt; 0.0001 · CI green</div>
+          <div class="cs-meta-k mono" data-i18n="m4.k">Verification</div>
+          <div class="cs-meta-v mono proof" data-i18n="m4.v">p &lt; 0.0001 · CI green</div>
         </div>
       </div>
 
       <section class="cs-section">
-        <h2>1. Context &amp; Problem</h2>
-        <p>
+        <h2 data-i18n="s1.h">1. Context &amp; Problem</h2>
+        <p data-i18n="s1.p1">
           Engineering teams frequently debate whether to adopt gRPC (HTTP/2 + binary Protocol Buffers) over traditional REST (HTTP/1.1 + JSON) for internal service-to-service communication. Most blog benchmarks rely on small sample counts, ignore distribution skewness, or omit small-payload overhead.
         </p>
-        <p>
+        <p data-i18n-html="s1.p2">
           This study — developed alongside my B.S. in Software Engineering research at Uniacademia — isolates serialization and transport latency across four deterministic payload tiers (<code>1 KB</code>, <code>100 KB</code>, <code>1 MB</code>, and <code>4 MB</code>) using monotonic hardware clocks and formal non-parametric hypothesis testing.
         </p>
       </section>
 
       <section class="cs-section">
-        <h2>2. Experimental Design &amp; Empirical Findings</h2>
-        <p>
+        <h2 data-i18n="s2.h">2. Experimental Design &amp; Empirical Findings</h2>
+        <p data-i18n-html="s2.p1">
           Both servers and clients are implemented in <strong>Go 1.24</strong> using identical deterministic payloads and high-resolution monotonic timing (<code>mach_absolute_time</code> / <code>QueryPerformanceCounter</code>). Raw latency distributions are then validated in Python using <strong>Kolmogorov-Smirnov</strong> (normality), <strong>Levene</strong> (homogeneity of variance), <strong>Mann-Whitney U</strong>, and <strong>Kruskal-Wallis</strong> tests.
         </p>
 
         <div class="diagram-box mono" style="margin:18px 0;" role="img" aria-label="Empirical comparison summary showing a practical tie at 1 KB (0.0405 ms vs 0.0403 ms) and a 60.6% to 62.8% latency advantage for gRPC across 100 KB, 1 MB, and 4 MB payloads">
-          <div class="visual-caption" style="margin-bottom:2px;">Empirical Latency Comparison (8,000 Observations)</div>
+          <div class="visual-caption" style="margin-bottom:2px;" data-i18n="d.cap">Empirical Latency Comparison (8,000 Observations)</div>
 
           <div class="diag-node" style="text-align:left;">
-            <div class="diag-title" style="margin-bottom:6px;">1 KB Payload — Practical Tie</div>
+            <div class="diag-title" style="margin-bottom:6px;" data-i18n="d.t1">1 KB Payload — Practical Tie</div>
             <div class="bench-row">
               <span>REST</span>
               <div class="bench-track"><div class="bench-bar-rest"></div></div>
@@ -75,7 +76,7 @@ import CaseStudyNav from '../../components/CaseStudyNav.astro';
           </div>
 
           <div class="diag-node" style="text-align:left;">
-            <div class="diag-title" style="margin-bottom:6px;">100 KB – 4 MB Payloads — Decisive gRPC Advantage (p &lt; 0.0001)</div>
+            <div class="diag-title" style="margin-bottom:6px;" data-i18n="d.t2">100 KB – 4 MB Payloads — Decisive gRPC Advantage (p &lt; 0.0001)</div>
             <div class="bench-row">
               <span>REST</span>
               <div class="bench-track"><div class="bench-bar-rest"></div></div>
@@ -88,7 +89,7 @@ import CaseStudyNav from '../../components/CaseStudyNav.astro';
             </div>
           </div>
 
-          <div class="diag-sub" style="text-align:center;padding-top:2px;">
+          <div class="diag-sub" style="text-align:center;padding-top:2px;" data-i18n="d.sub">
             Protobuf binary encoding reduced wire payload size by 29%–30% compared to JSON
           </div>
         </div>
@@ -97,44 +98,44 @@ import CaseStudyNav from '../../components/CaseStudyNav.astro';
           <table class="data-table">
             <thead>
               <tr>
-                <th>Payload Tier</th>
-                <th>Observed Result</th>
-                <th>Statistical Validation</th>
+                <th data-i18n="th1">Payload Tier</th>
+                <th data-i18n="th2">Observed Result</th>
+                <th data-i18n="th3">Statistical Validation</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td class="mono">1 KB</td>
-                <td>Practical tie (<span class="mono">0.0405 ms</span> gRPC vs <span class="mono">0.0403 ms</span> REST)</td>
-                <td>Fixed transport overhead dominates serialization cost</td>
+                <td data-i18n-html="r1.c2">Practical tie (<span class="mono">0.0405 ms</span> gRPC vs <span class="mono">0.0403 ms</span> REST)</td>
+                <td data-i18n="r1.c3">Fixed transport overhead dominates serialization cost</td>
               </tr>
               <tr>
                 <td class="mono">100 KB – 4 MB</td>
-                <td>gRPC <strong style="color:var(--accent);">60.6% to 62.8% faster</strong> than REST</td>
-                <td class="mono proof-text">p &lt; 0.0001 (Mann-Whitney / Kruskal-Wallis)</td>
+                <td data-i18n-html="r2.c2">gRPC <strong style="color:var(--accent);">60.6% to 62.8% faster</strong> than REST</td>
+                <td class="mono proof-text" data-i18n="r2.c3">p &lt; 0.0001 (Mann-Whitney / Kruskal-Wallis)</td>
               </tr>
               <tr>
-                <td>Wire Payload Size</td>
-                <td>Protobuf reduced payload volume by <strong style="color:var(--text);">29% – 30%</strong></td>
-                <td>Deterministic schema comparison across all tiers</td>
+                <td data-i18n="r3.c1">Wire Payload Size</td>
+                <td data-i18n-html="r3.c2">Protobuf reduced payload volume by <strong style="color:var(--text);">29% – 30%</strong></td>
+                <td data-i18n="r3.c3">Deterministic schema comparison across all tiers</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <div class="callout">
-          <div class="callout-title">Engineering Trade-off</div>
-          <p style="margin-bottom:0;">
+          <div class="callout-title" data-i18n="tradeoff.t">Engineering Trade-off</div>
+          <p style="margin-bottom:0;" data-i18n="tradeoff.p">
             For small (~1 KB) request/response APIs — especially public or browser-facing endpoints — REST's tooling simplicity and human readability outweigh negligible microsecond differences. Once internal services exchange larger structured payloads (100 KB+), gRPC delivers decisive, statistically significant latency and bandwidth gains.
           </p>
         </div>
       </section>
 
       <section class="cs-section">
-        <h2>3. Verification &amp; Reproducibility</h2>
+        <h2 data-i18n="s3.h">3. Verification &amp; Reproducibility</h2>
         <ul class="cs-list">
-          <li><strong>Automated CI Gate:</strong> GitHub Actions executes <code>go vet</code>, <code>go build</code>, and Python <code>py_compile</code> on every push to guarantee reproducible compilation and script integrity.</li>
-          <li><strong>Non-Parametric Rigor:</strong> Because latency distributions fail normality (verified via Kolmogorov-Smirnov) and exhibit unequal variance (Levene), comparisons rely on rank-based tests rather than misleading arithmetic averages alone.</li>
+          <li data-i18n-html="s3.b1"><strong>Automated CI Gate:</strong> GitHub Actions executes <code>go vet</code>, <code>go build</code>, and Python <code>py_compile</code> on every push to guarantee reproducible compilation and script integrity.</li>
+          <li data-i18n-html="s3.b2"><strong>Non-Parametric Rigor:</strong> Because latency distributions fail normality (verified via Kolmogorov-Smirnov) and exhibit unequal variance (Levene), comparisons rely on rank-based tests rather than misleading arithmetic averages alone.</li>
         </ul>
 
         <div class="tag-row" style="margin-top:16px;">
@@ -151,6 +152,7 @@ import CaseStudyNav from '../../components/CaseStudyNav.astro';
         repoUrl="https://github.com/CoimbraVitor/grpc-x-rest"
         nextHref="/projects/formula1-chatbot"
         nextTitle="Formula 1 Hybrid AI Chatbot"
+        nextI18nKey="cs.next.f1"
       />
     </div>
   </article>

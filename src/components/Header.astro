@@ -9,19 +9,32 @@
     </a>
 
     <nav class="site-nav" aria-label="Primary navigation">
-      <a href="/#projects">Projects</a>
-      <a href="/#impact">Impact</a>
-      <a href="/#stack">Stack</a>
+      <a href="/#projects" data-i18n="nav.projects">Projects</a>
+      <a href="/#impact" data-i18n="nav.impact">Impact</a>
+      <a href="/#stack" data-i18n="nav.stack">Stack</a>
+    </nav>
+
+    <div class="header-controls">
+      <button
+        id="lang-toggle"
+        type="button"
+        class="control-btn"
+        aria-label="Mudar idioma para Português"
+        title="Mudar para Português (BR)"
+      >
+        <span id="lang-toggle-text">EN</span>
+      </button>
+
       <button
         id="theme-toggle"
         type="button"
-        class="theme-toggle"
+        class="control-btn theme-toggle"
         aria-label="Toggle color theme"
         aria-pressed="false"
       >
         <span aria-hidden="true">◐</span>
         <span id="theme-toggle-text" class="theme-toggle-text">Light</span>
       </button>
-    </nav>
+    </div>
   </div>
 </header>

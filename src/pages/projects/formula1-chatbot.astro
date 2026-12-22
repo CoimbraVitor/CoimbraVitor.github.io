@@ -7,113 +7,114 @@ import CaseStudyNav from '../../components/CaseStudyNav.astro';
   title="Formula 1 Hybrid AI Chatbot Case Study — Vitor Coimbra"
   description="Case study of the Formula 1 Hybrid AI Chatbot combining FastF1 Parquet pipelines with deterministic query routing and local Qwen2.5-1.5B-Instruct fallback to prevent hallucination."
   canonicalPath="/projects/formula1-chatbot"
+  pageId="f1"
 >
   <article class="container">
     <div class="cs-shell">
-      <a class="cs-back mono" href="/#projects">← Back to featured projects</a>
+      <a class="cs-back mono" href="/#projects" data-i18n="cs.back">← Back to featured projects</a>
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-        <span class="badge-cat">Applied AI &amp; Data Pipeline</span>
-        <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span>CI Green</span>
+        <span class="badge-cat" data-i18n="badge.cat">Applied AI &amp; Data Pipeline</span>
+        <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span><span data-i18n="badge.ci">CI Green</span></span>
       </div>
 
-      <h1 class="cs-title">Formula 1 Hybrid AI Chatbot</h1>
-      <p class="cs-lead">
+      <h1 class="cs-title" data-i18n="title">Formula 1 Hybrid AI Chatbot</h1>
+      <p class="cs-lead" data-i18n="lead">
         A motorsport assistant that routes objective race statistics through a structured FastF1 Parquet pipeline instead of letting an LLM guess — keeping factual answers exact while supporting natural conversation.
       </p>
 
       <div class="cs-meta">
         <div class="cs-meta-cell">
-          <div class="cs-meta-k mono">Core Pattern</div>
-          <div class="cs-meta-v">Hybrid Deterministic / LLM</div>
+          <div class="cs-meta-k mono" data-i18n="m1.k">Core Pattern</div>
+          <div class="cs-meta-v" data-i18n="m1.v">Hybrid Deterministic / LLM</div>
         </div>
         <div class="cs-meta-cell">
-          <div class="cs-meta-k mono">Data Pipeline</div>
-          <div class="cs-meta-v">FastF1 → Parquet</div>
+          <div class="cs-meta-k mono" data-i18n="m2.k">Data Pipeline</div>
+          <div class="cs-meta-v" data-i18n="m2.v">FastF1 → Parquet</div>
         </div>
         <div class="cs-meta-cell">
-          <div class="cs-meta-k mono">Local Model</div>
+          <div class="cs-meta-k mono" data-i18n="m3.k">Local Model</div>
           <div class="cs-meta-v mono">Qwen2.5-1.5B-Instruct</div>
         </div>
         <div class="cs-meta-cell">
-          <div class="cs-meta-k mono">Verification</div>
-          <div class="cs-meta-v mono proof">CI Green · Rationale Docs</div>
+          <div class="cs-meta-k mono" data-i18n="m4.k">Verification</div>
+          <div class="cs-meta-v mono proof" data-i18n="m4.v">CI Green · Rationale Docs</div>
         </div>
       </div>
 
       <section class="cs-section">
-        <h2>1. Context &amp; Problem</h2>
-        <p>
+        <h2 data-i18n="s1.h">1. Context &amp; Problem</h2>
+        <p data-i18n-html="s1.p1">
           Formula 1 fans and analysts ask two very different kinds of questions: objective numeric queries (<em>"Who won a specific Grand Prix?"</em>, lap times, standings) and open-ended conceptual questions (<em>"How does DRS affect overtaking?"</em>).
         </p>
-        <p>
+        <p data-i18n-html="s1.p2">
           Sending exact race-data questions directly to a small language model inevitably causes confident hallucinations — wrong lap times, outdated winners, or fabricated standings. The engineering goal was to prevent hallucinations structurally by deciding <strong>when not to use an LLM</strong>.
         </p>
       </section>
 
       <section class="cs-section">
-        <h2>2. Architecture &amp; Hybrid Routing</h2>
-        <p>
+        <h2 data-i18n="s2.h">2. Architecture &amp; Hybrid Routing</h2>
+        <p data-i18n-html="s2.p1">
           The backend separates offline data ingestion from online request routing. Official timing data is extracted via <strong>FastF1</strong> and stored in columnar <strong>Parquet</strong> files for fast structured lookups. Incoming user prompts pass through a Flask routing layer that directs factual queries to deterministic handlers and reserves the local Hugging Face model (<code>Qwen2.5-1.5B-Instruct</code>) for open-ended conversation.
         </p>
 
         <div class="diagram-box" style="margin:18px 0;" role="img" aria-label="Hybrid routing architecture showing User Question entering Flask Router, splitting into Deterministic Structured Query over FastF1 Parquet data or Local LLM Fallback with Qwen2.5-1.5B-Instruct">
           <div class="diag-node">
-            <div class="diag-title">Web Chat UI (HTML / CSS / JavaScript)</div>
-            <div class="diag-sub">User prompt submitted to backend API</div>
+            <div class="diag-title" data-i18n="d.n1.t">Web Chat UI (HTML / CSS / JavaScript)</div>
+            <div class="diag-sub" data-i18n="d.n1.s">User prompt submitted to backend API</div>
           </div>
           <div class="diag-arrow" aria-hidden="true">↓</div>
           <div class="diag-node diag-node-core">
-            <div class="diag-title">Flask Hybrid Router</div>
-            <div class="diag-sub">Classifies objective race stats vs. open-ended questions</div>
+            <div class="diag-title" data-i18n="d.n2.t">Flask Hybrid Router</div>
+            <div class="diag-sub" data-i18n="d.n2.s">Classifies objective race stats vs. open-ended questions</div>
           </div>
           <div class="diag-arrow" aria-hidden="true">↓</div>
           <div class="diag-split-2">
             <div class="diag-node diag-node-proof">
-              <div class="diag-title diag-title-proof">Deterministic Structured Path</div>
-              <div class="diag-sub">FastF1 → Parquet exact lookups (0% hallucination)</div>
+              <div class="diag-title diag-title-proof" data-i18n="d.a1.t">Deterministic Structured Path</div>
+              <div class="diag-sub" data-i18n="d.a1.s">FastF1 → Parquet exact lookups (0% hallucination)</div>
             </div>
             <div class="diag-node">
-              <div class="diag-title">Local LLM Fallback Path</div>
-              <div class="diag-sub">Hugging Face Qwen2.5-1.5B-Instruct (open Q&amp;A)</div>
+              <div class="diag-title" data-i18n="d.a2.t">Local LLM Fallback Path</div>
+              <div class="diag-sub" data-i18n="d.a2.s">Hugging Face Qwen2.5-1.5B-Instruct (open Q&amp;A)</div>
             </div>
           </div>
         </div>
 
         <div class="callout">
-          <div class="callout-title">Key Trade-off</div>
-          <p style="margin-bottom:0;">
+          <div class="callout-title" data-i18n="tradeoff.t">Key Trade-off</div>
+          <p style="margin-bottom:0;" data-i18n-html="tradeoff.p">
             Running a compact local model (<code>Qwen2.5-1.5B-Instruct</code>) eliminates external API costs and latency spikes, at the expense of narrower general-knowledge reasoning compared to frontier cloud models. Offloading objective race queries to deterministic Parquet lookups makes a 1.5B model practical and accurate in production-like workflows.
           </p>
         </div>
       </section>
 
       <section class="cs-section">
-        <h2>3. Verification &amp; Proof</h2>
+        <h2 data-i18n="s3.h">3. Verification &amp; Proof</h2>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Area</th>
-                <th>Engineering Control</th>
-                <th>Status</th>
+                <th data-i18n="th1">Area</th>
+                <th data-i18n="th2">Engineering Control</th>
+                <th data-i18n="th3">Status</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Factual Accuracy</td>
-                <td>Structured queries resolved directly against FastF1 Parquet datasets</td>
-                <td class="mono proof-text">Deterministic</td>
+                <td data-i18n="r1.c1">Factual Accuracy</td>
+                <td data-i18n="r1.c2">Structured queries resolved directly against FastF1 Parquet datasets</td>
+                <td class="mono proof-text" data-i18n="r1.c3">Deterministic</td>
               </tr>
               <tr>
-                <td>Architecture Rationale</td>
-                <td>Documented hybrid routing boundaries and model trade-offs in repository</td>
-                <td class="mono proof-text">Documented</td>
+                <td data-i18n="r2.c1">Architecture Rationale</td>
+                <td data-i18n="r2.c2">Documented hybrid routing boundaries and model trade-offs in repository</td>
+                <td class="mono proof-text" data-i18n="r2.c3">Documented</td>
               </tr>
               <tr>
-                <td>Continuous Integration</td>
-                <td>GitHub Actions pipeline validating Python codebase health</td>
-                <td class="mono proof-text">CI Green</td>
+                <td data-i18n="r3.c1">Continuous Integration</td>
+                <td data-i18n="r3.c2">GitHub Actions pipeline validating Python codebase health</td>
+                <td class="mono proof-text" data-i18n="r3.c3">CI Green</td>
               </tr>
             </tbody>
           </table>
@@ -134,6 +135,7 @@ import CaseStudyNav from '../../components/CaseStudyNav.astro';
         repoUrl="https://github.com/CoimbraVitor/formula1_chatbot"
         nextHref="/projects/hamburgueria"
         nextTitle="Tonin Burguer — 23 GoF Patterns"
+        nextI18nKey="cs.next.hamburgueria"
       />
     </div>
   </article>

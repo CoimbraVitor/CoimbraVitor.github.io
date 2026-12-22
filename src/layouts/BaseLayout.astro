@@ -1,20 +1,26 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { PT_COMMON, PT_META, PT_PAGES, type PageId } from '../i18n/translations';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  pageId: PageId;
 }
 
-const { title, description, canonicalPath = '/' } = Astro.props;
+const { title, description, canonicalPath = '/', pageId } = Astro.props;
 const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://coimbravitor.github.io').toString();
+const ptBundle = {
+  meta: PT_META[pageId],
+  dict: { ...PT_COMMON, ...PT_PAGES[pageId] },
+};
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,71 +43,217 @@ const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://coimbravitor.
       rel="stylesheet"
     />
 
-    <!-- Prevent theme flash: respect stored choice -> OS preference -> light fallback -->
+    <!-- Prevent theme & language flash: stored choice -> OS / region detection -> Light + English fallback -->
     <script is:inline>
       (function () {
         try {
-          var stored = localStorage.getItem('vc-theme');
-          if (stored === 'dark' || stored === 'light') {
-            document.documentElement.setAttribute('data-theme', stored);
-            return;
+          var storedTheme = localStorage.getItem('vc-theme');
+          if (storedTheme === 'dark' || storedTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', storedTheme);
+          } else {
+            var prefersDark =
+              typeof window.matchMedia === 'function' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
           }
-          var prefersDark =
-            typeof window.matchMedia === 'function' &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches;
-          document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'light');
+        }
+
+        try {
+          var storedLang = localStorage.getItem('vc-lang');
+          var detectedLang = 'en';
+          if (storedLang === 'pt' || storedLang === 'en') {
+            detectedLang = storedLang;
+          } else {
+            var tz = '';
+            try {
+              tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            } catch (err) {}
+            var ptTimezones = {
+              'America/Sao_Paulo': 1,
+              'America/Fortaleza': 1,
+              'America/Recife': 1,
+              'America/Bahia': 1,
+              'America/Belem': 1,
+              'America/Manaus': 1,
+              'America/Cuiaba': 1,
+              'America/Campo_Grande': 1,
+              'America/Porto_Velho': 1,
+              'America/Boa_Vista': 1,
+              'America/Rio_Branco': 1,
+              'America/Maceio': 1,
+              'America/Araguaina': 1,
+              'America/Santarem': 1,
+              'America/Noronha': 1,
+              'America/Eirunepe': 1,
+              'Brazil/East': 1,
+              'Brazil/West': 1,
+              'Brazil/Acre': 1,
+              'Brazil/DeNoronha': 1,
+              'Europe/Lisbon': 1,
+              'Atlantic/Azores': 1,
+              'Atlantic/Madeira': 1,
+              'Africa/Luanda': 1,
+              'Africa/Maputo': 1,
+              'Atlantic/Cape_Verde': 1
+            };
+            var langs = navigator.languages && navigator.languages.length
+              ? navigator.languages
+              : [navigator.language || ''];
+            var primaryLang = String(langs[0] || '').toLowerCase();
+            if (ptTimezones[tz] || primaryLang.indexOf('pt') === 0) {
+              detectedLang = 'pt';
+            }
+          }
+          document.documentElement.setAttribute('data-lang', detectedLang);
+          document.documentElement.lang = detectedLang === 'pt' ? 'pt-BR' : 'en';
+        } catch (e) {
+          document.documentElement.setAttribute('data-lang', 'en');
+          document.documentElement.lang = 'en';
         }
       })();
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content" data-i18n="skip.main">Skip to main content</a>
     <Header />
     <main id="main-content">
       <slot />
     </main>
     <Footer />
 
-    <script is:inline>
+    <script is:inline define:vars={{ ptBundle }}>
       (function () {
-        var btn = document.getElementById('theme-toggle');
-        var label = document.getElementById('theme-toggle-text');
-        if (!btn) return;
+        var root = document.documentElement;
+        var themeBtn = document.getElementById('theme-toggle');
+        var themeLabel = document.getElementById('theme-toggle-text');
+        var langBtn = document.getElementById('lang-toggle');
+        var langLabel = document.getElementById('lang-toggle-text');
+        var metaDesc = document.querySelector('meta[name="description"]');
+
+        var enTitle = document.title;
+        var enDesc = metaDesc ? metaDesc.getAttribute('content') || '' : '';
+        var enTextCache = new Map();
+        var enHtmlCache = new Map();
 
         function currentTheme() {
-          return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
         }
 
-        function syncLabel() {
+        function currentLang() {
+          return root.getAttribute('data-lang') === 'pt' ? 'pt' : 'en';
+        }
+
+        function syncThemeUI() {
           var mode = currentTheme();
-          if (label) label.textContent = mode === 'dark' ? 'Dark' : 'Light';
-          btn.setAttribute('aria-pressed', String(mode === 'dark'));
+          var isPt = currentLang() === 'pt';
+          if (themeLabel) {
+            themeLabel.textContent = mode === 'dark'
+              ? (isPt ? 'Escuro' : 'Dark')
+              : (isPt ? 'Claro' : 'Light');
+          }
+          if (themeBtn) {
+            themeBtn.setAttribute('aria-pressed', String(mode === 'dark'));
+            themeBtn.setAttribute(
+              'aria-label',
+              isPt ? 'Alternar tema claro/escuro' : 'Toggle color theme'
+            );
+          }
         }
 
-        btn.addEventListener('click', function () {
-          var next = currentTheme() === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          try {
-            localStorage.setItem('vc-theme', next);
-          } catch (e) {}
-          syncLabel();
-        });
+        function applyLang(lang) {
+          var isPt = lang === 'pt';
+          root.setAttribute('data-lang', lang);
+          root.lang = isPt ? 'pt-BR' : 'en';
+
+          var textNodes = document.querySelectorAll('[data-i18n]');
+          for (var i = 0; i < textNodes.length; i++) {
+            var el = textNodes[i];
+            var key = el.getAttribute('data-i18n');
+            if (!enTextCache.has(el)) {
+              enTextCache.set(el, el.textContent || '');
+            }
+            if (isPt && key && Object.prototype.hasOwnProperty.call(ptBundle.dict, key)) {
+              el.textContent = ptBundle.dict[key];
+            } else {
+              el.textContent = enTextCache.get(el);
+            }
+          }
+
+          var htmlNodes = document.querySelectorAll('[data-i18n-html]');
+          for (var j = 0; j < htmlNodes.length; j++) {
+            var hel = htmlNodes[j];
+            var hkey = hel.getAttribute('data-i18n-html');
+            if (!enHtmlCache.has(hel)) {
+              enHtmlCache.set(hel, hel.innerHTML);
+            }
+            if (isPt && hkey && Object.prototype.hasOwnProperty.call(ptBundle.dict, hkey)) {
+              hel.innerHTML = ptBundle.dict[hkey];
+            } else {
+              hel.innerHTML = enHtmlCache.get(hel);
+            }
+          }
+
+          if (isPt && ptBundle.meta) {
+            document.title = ptBundle.meta.title;
+            if (metaDesc) metaDesc.setAttribute('content', ptBundle.meta.description);
+          } else {
+            document.title = enTitle;
+            if (metaDesc) metaDesc.setAttribute('content', enDesc);
+          }
+
+          if (langLabel) {
+            langLabel.textContent = isPt ? 'PT' : 'EN';
+          }
+          if (langBtn) {
+            langBtn.setAttribute(
+              'aria-label',
+              isPt ? 'Switch language to English' : 'Mudar idioma para Português'
+            );
+            langBtn.setAttribute(
+              'title',
+              isPt ? 'Switch to English' : 'Mudar para Português (BR)'
+            );
+          }
+
+          syncThemeUI();
+        }
+
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var next = currentTheme() === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try {
+              localStorage.setItem('vc-theme', next);
+            } catch (e) {}
+            syncThemeUI();
+          });
+        }
+
+        if (langBtn) {
+          langBtn.addEventListener('click', function () {
+            var next = currentLang() === 'pt' ? 'en' : 'pt';
+            try {
+              localStorage.setItem('vc-lang', next);
+            } catch (e) {}
+            applyLang(next);
+          });
+        }
 
         if (typeof window.matchMedia === 'function') {
           var mq = window.matchMedia('(prefers-color-scheme: dark)');
           mq.addEventListener('change', function (ev) {
             try {
               if (!localStorage.getItem('vc-theme')) {
-                document.documentElement.setAttribute('data-theme', ev.matches ? 'dark' : 'light');
-                syncLabel();
+                root.setAttribute('data-theme', ev.matches ? 'dark' : 'light');
+                syncThemeUI();
               }
             } catch (e) {}
           });
         }
 
-        syncLabel();
+        applyLang(currentLang());
       })();
     </script>
   </body>
