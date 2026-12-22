@@ -1,0 +1,80 @@
+{
+  "profile": {
+    "name": "Vitor Coimbra",
+    "headline": "Full-Stack Software Engineer | Java, Spring, React, TypeScript & Applied AI",
+    "target_role": "Full-Stack Software Engineer",
+    "onet_code": "15-1252.00",
+    "summary": "Full-Stack Software Engineer building end-to-end web applications, secure REST APIs, search/integration backends, and grounded AI systems.",
+    "location": "Juiz de Fora, MG - Brazil"
+  },
+  "links": {
+    "site": "https://coimbravitor.github.io",
+    "github": "https://github.com/CoimbraVitor",
+    "linkedin": "https://www.linkedin.com/in/coimbra-vitor/"
+  },
+  "experience": [
+    {
+      "title": "Software Engineer",
+      "org": "LEVTY",
+      "start": "2025-08",
+      "end": "present",
+      "highlights": [
+        "End-to-end corporate web systems with React, JavaScript, REST APIs, and Elasticsearch"
+      ]
+    },
+    {
+      "title": "Backend Developer",
+      "org": "NVOIP",
+      "start": "2024-07",
+      "end": "2025-08",
+      "highlights": [
+        "Led Java 8 to Java 17 migration reducing deploy time by 83% (1 min to 10 s)",
+        "Architected centralized OAuth 2.0 / JWT Authorization Server with Spring Security",
+        "Led Zapier and Make API/webhook integrations cutting client operational rework by 30%",
+        "Evolved multi-channel payment engine supporting PIX, boleto, and Cielo"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "ViTrip",
+      "one_liner": "Mobile-first Full-Stack AI travel companion PWA with Hexagonal Architecture, Supabase pgvector RAG, AES-256-GCM BYOK security, and offline Travel Wallet",
+      "url": "https://vi-trip.vercel.app/demo",
+      "repo": "https://github.com/CoimbraVitor/ViTrip",
+      "depth": 3,
+      "skills": ["TypeScript", "React", "Next.js", "PostgreSQL", "pgvector", "RAG", "Supabase", "Security", "CI/CD"],
+      "evidence": ["live demo at vi-trip.vercel.app/demo", "75 unit tests + arch:check gate in CI", "8 versioned SQL RLS migrations", "docs/ARCHITECTURE.md"],
+      "case_study": "/projects/vitrip"
+    },
+    {
+      "name": "grpc-x-rest",
+      "one_liner": "Controlled empirical benchmark (8,000 observations) comparing gRPC (HTTP/2 + Protobuf) vs REST (HTTP/1.1 + JSON) in Go with Python statistical validation",
+      "url": "https://coimbravitor.github.io/projects/grpc-x-rest",
+      "repo": "https://github.com/CoimbraVitor/grpc-x-rest",
+      "depth": 3,
+      "skills": ["Go", "gRPC", "REST APIs", "Python", "Performance Benchmarking", "CI/CD"],
+      "evidence": ["8,000-sample dataset + statistical validation", "60.6%-62.8% latency reduction on 100KB-4MB payloads", "CI green"],
+      "case_study": "/projects/grpc-x-rest"
+    },
+    {
+      "name": "formula1_chatbot",
+      "one_liner": "Hybrid structured + local LLM Formula 1 assistant combining FastF1 Parquet pipelines with Qwen2.5-1.5B routing",
+      "url": "https://coimbravitor.github.io/projects/formula1-chatbot",
+      "repo": "https://github.com/CoimbraVitor/formula1_chatbot",
+      "depth": 2,
+      "skills": ["Python", "Flask", "LLMs", "Hugging Face", "JavaScript", "CI/CD"],
+      "evidence": ["hybrid deterministic/LLM routing", "documented technical rationale", "CI green"],
+      "case_study": "/projects/formula1-chatbot"
+    },
+    {
+      "name": "hamburgueria",
+      "one_liner": "Reference Java implementation of all 23 GoF Design Patterns with JUnit 5 tests, PlantUML diagrams, and architectural trade-off notes",
+      "url": "https://coimbravitor.github.io/projects/hamburgueria",
+      "repo": "https://github.com/CoimbraVitor/hamburgueria",
+      "depth": 3,
+      "skills": ["Java", "JUnit", "Design Patterns", "SOLID", "Clean Code", "CI/CD"],
+      "evidence": ["JUnit 5 suite running in GitHub Actions CI", "PlantUML class diagram", "documented trade-offs"],
+      "case_study": "/projects/hamburgueria"
+    }
+  ]
+}

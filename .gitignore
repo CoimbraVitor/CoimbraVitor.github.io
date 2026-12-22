@@ -1,0 +1,28 @@
+# Build & Dependencies
+node_modules/
+dist/
+.astro/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & Secrets
+.env
+.env*
+!.env.example
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Agent & Internal Logs (Never commit to public repository)
+CONTINUITY.md
+.agent/
+.agents/
+.claude/
+.codex/
+.impeccable/
+.gemini/

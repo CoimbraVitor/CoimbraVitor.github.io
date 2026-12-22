@@ -1,0 +1,449 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Vitor Coimbra — Full-Stack Software Engineer"
+  description="Engineering portfolio of Vitor Coimbra — Full-Stack Software Engineer building end-to-end web applications, secure REST & OAuth 2.0 backends, search integrations, and grounded AI systems."
+  canonicalPath="/"
+>
+  <!-- HERO BAND -->
+  <div class="hero-band">
+    <div class="container hero-grid">
+      <div class="hero">
+        <div class="eyebrow">Full-Stack Software Engineer · Web, Backend APIs &amp; Applied AI</div>
+        <h1>Vitor Coimbra</h1>
+        <p class="hero-lead">
+          I build end-to-end web applications, reliable backend integrations, and grounded AI tools — combining clear business outcomes with clean architecture, security, and automated verification.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#projects">Explore Case Studies ↓</a>
+          <a class="btn-outline" href="https://github.com/CoimbraVitor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="btn-outline" href="https://www.linkedin.com/in/coimbra-vitor/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="btn-outline" href="mailto:vitinhocoimbra81@gmail.com">Email ↗</a>
+        </div>
+        <p class="hero-location mono">Juiz de Fora, MG — Brazil</p>
+      </div>
+
+      <!-- VERIFIED SNAPSHOT -->
+      <aside class="snapshot-panel" aria-label="Verified engineering highlights">
+        <div class="snapshot-head mono">
+          <span>Verified Engineering Record</span>
+          <span class="snapshot-status">
+            <span class="ci-dot" aria-hidden="true"></span>
+            Prod &amp; CI
+          </span>
+        </div>
+        <div class="snapshot-grid">
+          <div class="stat-cell">
+            <div class="stat-num"><span class="accent">-83%</span></div>
+            <div class="stat-desc">Deployment time cut (1 min → 10 s) leading Java 8 → 17 migration at NVOIP</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num"><span class="accent">-30%</span></div>
+            <div class="stat-desc">Less client manual rework via Zapier &amp; Make REST API and webhook integrations</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">8,000</div>
+            <div class="stat-desc">Controlled Go benchmark samples proving gRPC 60.6–62.8% faster (p &lt; 0.0001)</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num"><span class="proof">75</span></div>
+            <div class="stat-desc">Automated unit tests, architecture CI gate &amp; 8 SQL RLS migrations on ViTrip</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 01 / FEATURED ENGINEERING PROJECTS -->
+  <section class="section" id="projects" aria-labelledby="projects-heading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">01 / Featured Engineering Projects</div>
+          <h2 id="projects-heading" class="section-heading">Systems Built, Measured &amp; Documented</h2>
+        </div>
+        <p class="section-note">
+          Public MIT repositories with automated GitHub Actions CI, clear problem summaries, and architecture trade-offs.
+        </p>
+      </div>
+
+      <!-- FLAGSHIP: VITRIP -->
+      <article class="flagship-card">
+        <div class="flagship-body">
+          <div class="card-top">
+            <span class="badge-cat">Flagship · Live Demo</span>
+            <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span>75 Tests · arch:check CI</span>
+          </div>
+
+          <h3 class="card-title card-title-lg">
+            <a href="/projects/vitrip">ViTrip — Full-Stack AI Travel Companion PWA</a>
+          </h3>
+
+          <p class="card-desc">
+            A mobile-first travel organizer that keeps itineraries, maps, and PDF booking confirmations readable even without internet access — paired with an AI assistant that answers strictly from your uploaded documents with source citations.
+          </p>
+
+          <p class="card-tech-note">
+            <strong style="color:var(--text);">Engineering depth:</strong> Hexagonal Architecture enforced by an automated CI boundary check (<code>npm run arch:check</code>), tenant-scoped <code>pgvector</code> RAG via local <code>unpdf</code> extraction, 8 SQL Row Level Security migrations, and AES-256-GCM encrypted BYOK credentials.
+          </p>
+
+          <div class="tag-row">
+            <span class="tag">Next.js 15</span>
+            <span class="tag">React 19</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Tailwind v4</span>
+            <span class="tag">Supabase / pgvector</span>
+            <span class="tag">Gemini AI</span>
+            <span class="tag">Leaflet</span>
+            <span class="tag">PWA</span>
+          </div>
+
+          <div class="card-actions" style="border-top:none;padding-top:4px;">
+            <a class="btn-primary btn-sm" href="/projects/vitrip">Read Case Study →</a>
+            <a class="btn-outline btn-sm" href="https://vi-trip.vercel.app/demo" target="_blank" rel="noopener noreferrer">Interactive Demo (No Login) ↗</a>
+            <a class="link-muted" href="https://github.com/CoimbraVitor/ViTrip" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="flagship-visual">
+          <div class="visual-label mono">
+            <span>Hexagonal Boundary Architecture</span>
+            <span>arch:check</span>
+          </div>
+
+          <div class="arch-svg-wrap">
+            <svg
+              class="arch-svg"
+              viewBox="0 0 420 178"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="ViTrip Hexagonal Architecture showing Next.js PWA UI connected to Domain Core and Ports, with Supabase RLS, pgvector RAG, and AES-256-GCM BYOK adapters"
+            >
+              <rect x="10" y="10" width="400" height="34" rx="5" stroke="var(--border-strong)" fill="var(--surface-2)" />
+              <text x="210" y="31" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">
+                Next.js 15 App Router · Offline PWA Travel Wallet
+              </text>
+
+              <line x1="210" y1="44" x2="210" y2="62" stroke="var(--accent)" stroke-width="1.5" />
+              <polygon points="206,58 214,58 210,64" fill="var(--accent)" />
+
+              <rect x="52" y="64" width="316" height="36" rx="5" stroke="var(--accent)" stroke-width="1.5" fill="var(--accent-soft)" />
+              <text x="210" y="86" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">
+                Domain Core &amp; Ports (Zero Framework Imports)
+              </text>
+
+              <line x1="115" y1="100" x2="72" y2="122" stroke="var(--border-strong)" stroke-width="1.2" />
+              <line x1="210" y1="100" x2="210" y2="122" stroke="var(--border-strong)" stroke-width="1.2" />
+              <line x1="305" y1="100" x2="348" y2="122" stroke="var(--border-strong)" stroke-width="1.2" />
+
+              <rect x="10" y="124" width="124" height="42" rx="5" stroke="var(--border)" fill="var(--surface-2)" />
+              <text x="72" y="143" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">Supabase + RLS</text>
+              <text x="72" y="157" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="9">8 SQL migrations</text>
+
+              <rect x="148" y="124" width="124" height="42" rx="5" stroke="var(--border)" fill="var(--surface-2)" />
+              <text x="210" y="143" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">pgvector RAG</text>
+              <text x="210" y="157" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="9">unpdf + citations</text>
+
+              <rect x="286" y="124" width="124" height="42" rx="5" stroke="var(--border)" fill="var(--surface-2)" />
+              <text x="348" y="143" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">BYOK Crypto</text>
+              <text x="348" y="157" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="9">AES-256-GCM</text>
+            </svg>
+          </div>
+
+          <div class="mini-specs mono">
+            <div class="mini-spec">
+              <div class="mini-spec-k">Security</div>
+              <div class="mini-spec-v">RLS + BYOK</div>
+            </div>
+            <div class="mini-spec">
+              <div class="mini-spec-k">Test Suite</div>
+              <div class="mini-spec-v proof">75 passing</div>
+            </div>
+            <div class="mini-spec">
+              <div class="mini-spec-k">Demo</div>
+              <div class="mini-spec-v">Zero-login</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 SECONDARY PROJECTS (BALANCED 3-COL DESKTOP / 2-COL TABLET / 1-COL MOBILE) -->
+      <div class="projects-subgrid">
+        <!-- gRPC vs REST -->
+        <article class="project-card">
+          <div class="card-top">
+            <span class="badge-cat">Empirical Research</span>
+            <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span>CI Green</span>
+          </div>
+
+          <h3 class="card-title">
+            <a href="/projects/grpc-x-rest">gRPC vs. REST — Empirical Latency Benchmark</a>
+          </h3>
+
+          <p class="card-desc">
+            Data-backed study showing when binary APIs (gRPC) meaningfully outperform JSON REST APIs across real payload sizes — replacing assumptions with 8,000 controlled measurements.
+          </p>
+
+          <div class="card-visual-box mono">
+            <div class="visual-caption">100 KB – 4 MB Latency (p &lt; 0.0001)</div>
+            <div class="bench-row">
+              <span>REST</span>
+              <div class="bench-track"><div class="bench-bar-rest"></div></div>
+              <span style="text-align:right;">1.00x</span>
+            </div>
+            <div class="bench-row">
+              <span style="color:var(--accent);font-weight:600;">gRPC</span>
+              <div class="bench-track"><div class="bench-bar-grpc"></div></div>
+              <span style="text-align:right;color:var(--accent);font-weight:600;">-62.8%</span>
+            </div>
+          </div>
+
+          <div class="tag-row">
+            <span class="tag">Go 1.24</span>
+            <span class="tag">gRPC / Protobuf</span>
+            <span class="tag">REST / JSON</span>
+            <span class="tag">Python Stats</span>
+          </div>
+
+          <div class="card-actions">
+            <a class="link-accent" href="/projects/grpc-x-rest">Read Case Study →</a>
+            <a class="link-muted" href="https://github.com/CoimbraVitor/grpc-x-rest" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- Formula 1 Chatbot -->
+        <article class="project-card">
+          <div class="card-top">
+            <span class="badge-cat">Applied AI</span>
+            <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span>CI Green</span>
+          </div>
+
+          <h3 class="card-title">
+            <a href="/projects/formula1-chatbot">Formula 1 Hybrid AI Chatbot</a>
+          </h3>
+
+          <p class="card-desc">
+            Motorsport assistant that answers exact race statistics from structured telemetry files instead of letting an LLM guess — reserving the local language model for open-ended questions.
+          </p>
+
+          <div class="card-visual-box mono">
+            <div class="visual-caption">Hybrid Query Routing</div>
+            <div class="flow-pills">
+              <span class="flow-node">Exact Stats → FastF1/Parquet</span>
+              <span class="flow-node flow-node-accent">Open Q&amp;A → Qwen2.5-1.5B</span>
+            </div>
+          </div>
+
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">Flask</span>
+            <span class="tag">FastF1</span>
+            <span class="tag">Parquet</span>
+            <span class="tag">Hugging Face</span>
+          </div>
+
+          <div class="card-actions">
+            <a class="link-accent" href="/projects/formula1-chatbot">Read Case Study →</a>
+            <a class="link-muted" href="https://github.com/CoimbraVitor/formula1_chatbot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- Tonin Burguer -->
+        <article class="project-card">
+          <div class="card-top">
+            <span class="badge-cat">Java Architecture</span>
+            <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span>JUnit 5 CI</span>
+          </div>
+
+          <h3 class="card-title">
+            <a href="/projects/hamburgueria">Tonin Burguer — 23 GoF Design Patterns</a>
+          </h3>
+
+          <p class="card-desc">
+            Complete Java reference applying all 23 classic Gang of Four patterns inside one cohesive ordering system — paired with automated tests and candid notes on when simpler code is better.
+          </p>
+
+          <div class="card-visual-box mono">
+            <div class="visual-caption">Verified Pattern Coverage</div>
+            <div style="display:flex;justify-content:space-between;color:var(--text);font-weight:600;font-size:11.5px;">
+              <span>5 Creational</span>
+              <span>7 Structural</span>
+              <span>11 Behavioral</span>
+            </div>
+          </div>
+
+          <div class="tag-row">
+            <span class="tag">Java</span>
+            <span class="tag">JUnit 5</span>
+            <span class="tag">Maven</span>
+            <span class="tag">SOLID</span>
+            <span class="tag">PlantUML</span>
+          </div>
+
+          <div class="card-actions">
+            <a class="link-accent" href="/projects/hamburgueria">Read Case Study →</a>
+            <a class="link-muted" href="https://github.com/CoimbraVitor/hamburgueria" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / SELECTED PRODUCTION IMPACT -->
+  <section class="section" id="impact" aria-labelledby="impact-heading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 / Selected Production Impact</div>
+          <h2 id="impact-heading" class="section-heading">Production Systems &amp; Measurable Outcomes</h2>
+        </div>
+        <p class="section-note">
+          Real production contributions across corporate web platforms and cloud telephony (VoIP) APIs.
+        </p>
+      </div>
+
+      <div class="impact-grid">
+        <!-- LEVTY -->
+        <article class="impact-card">
+          <div class="impact-header">
+            <div>
+              <h3 class="impact-role">Software Engineer</h3>
+              <div class="impact-org">LEVTY</div>
+            </div>
+            <span class="impact-date mono">Aug 2025 – Present</span>
+          </div>
+          <p class="impact-summary">
+            End-to-end delivery of corporate web applications — bridging requirements alignment with clients and leadership through production release.
+          </p>
+          <ul class="impact-list">
+            <li>
+              Develop, evolve, and maintain interactive enterprise web interfaces using <strong style="color:var(--text);">JavaScript and React</strong>.
+            </li>
+            <li>
+              Design and integrate <strong style="color:var(--text);">REST APIs</strong> connecting internal business workflows with external corporate services.
+            </li>
+            <li>
+              Implement and tune <strong style="color:var(--text);">Elasticsearch</strong> indexing and search pipelines for fast, reliable operational queries.
+            </li>
+          </ul>
+          <div class="tag-row" style="margin-top:auto;padding-top:6px;">
+            <span class="tag">React</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">Elasticsearch</span>
+          </div>
+        </article>
+
+        <!-- NVOIP -->
+        <article class="impact-card">
+          <div class="impact-header">
+            <div>
+              <h3 class="impact-role">Backend Developer</h3>
+              <div class="impact-org">NVOIP</div>
+            </div>
+            <span class="impact-date mono">Jul 2024 – Aug 2025</span>
+          </div>
+          <p class="impact-summary">
+            Cloud telephony (VoIP) platform providing voice and messaging APIs at production scale.
+          </p>
+          <ul class="impact-list">
+            <li>
+              <strong style="color:var(--text);">Faster Releases:</strong> led the structural Java 8 → Java 17 upgrade, reducing deployment time by <span class="hl">83% (1 min → 10 s)</span>.
+            </li>
+            <li>
+              <strong style="color:var(--text);">Centralized Security:</strong> architected an OAuth 2.0 / JWT Authorization Server using Spring Security &amp; Spring Authorization Server with refresh-token policies across services.
+            </li>
+            <li>
+              <strong style="color:var(--text);">Automated Client Workflows:</strong> led Zapier and Make REST API / webhook integrations, cutting client operational rework by <span class="hl">30%</span>.
+            </li>
+            <li>
+              <strong style="color:var(--text);">Multi-Channel Billing:</strong> evolved the subscription engine to support <strong style="color:var(--text);">PIX, boleto, and credit card (Cielo)</strong> with Clean Code, SOLID, MySQL, and PostgreSQL.
+            </li>
+          </ul>
+          <div class="tag-row" style="margin-top:auto;padding-top:6px;">
+            <span class="tag">Java 8 &amp; 17</span>
+            <span class="tag">Spring Security</span>
+            <span class="tag">OAuth 2.0 / JWT</span>
+            <span class="tag">Webhooks</span>
+            <span class="tag">PostgreSQL / MySQL</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / CORE STACK & EDUCATION -->
+  <section class="section" id="stack" aria-labelledby="stack-heading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 / Core Stack &amp; Education</div>
+          <h2 id="stack-heading" class="section-heading">Technologies &amp; Engineering Practices</h2>
+        </div>
+        <p class="section-note">
+          Core tools used daily in production systems and verified public projects.
+        </p>
+      </div>
+
+      <div class="stack-grid">
+        <div class="stack-card">
+          <h3 class="stack-card-title mono">Backend &amp; Security</h3>
+          <div class="tag-row">
+            <span class="tag">Java (8 &amp; 17)</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">Spring Security</span>
+            <span class="tag">Spring Authorization Server</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">OAuth 2.0</span>
+            <span class="tag">JWT</span>
+            <span class="tag">Webhooks</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Elasticsearch</span>
+          </div>
+        </div>
+
+        <div class="stack-card">
+          <h3 class="stack-card-title mono">Frontend &amp; Full-Stack</h3>
+          <div class="tag-row">
+            <span class="tag">TypeScript</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">React</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">Tailwind CSS</span>
+          </div>
+        </div>
+
+        <div class="stack-card">
+          <h3 class="stack-card-title mono">Applied AI &amp; Engineering Practices</h3>
+          <div class="tag-row">
+            <span class="tag">RAG (pgvector)</span>
+            <span class="tag">Structured LLM Outputs (Zod / Gemini)</span>
+            <span class="tag">Guardrails</span>
+            <span class="tag">Hexagonal Architecture</span>
+            <span class="tag">Clean Code</span>
+            <span class="tag">SOLID</span>
+            <span class="tag">Design Patterns</span>
+            <span class="tag">JUnit</span>
+            <span class="tag">GitHub Actions CI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-bar">
+        <div>
+          <h3 class="edu-title">B.S. in Software Engineering — Uniacademia</h3>
+          <p class="edu-desc">
+            Focus on software architecture, requirements engineering, databases, algorithms, software quality, and empirical API performance research (<code>gRPC vs. REST</code>).
+          </p>
+        </div>
+        <span class="impact-date mono">2023 – 2027 (Expected)</span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

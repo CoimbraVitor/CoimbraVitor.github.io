@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyNav from '../../components/CaseStudyNav.astro';
+---
+
+<BaseLayout
+  title="ViTrip Case Study — Vitor Coimbra"
+  description="Architecture, security, and RAG engineering case study for ViTrip: Full-Stack AI Travel Companion PWA with Hexagonal Architecture, Supabase pgvector, AES-256-GCM BYOK, and 75 automated tests."
+  canonicalPath="/projects/vitrip"
+>
+  <article class="container">
+    <div class="cs-shell">
+      <a class="cs-back mono" href="/#projects">← Back to featured projects</a>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span class="badge-cat">Flagship Case Study</span>
+        <span class="badge-ci"><span class="ci-dot" aria-hidden="true"></span>75 Unit Tests · arch:check CI</span>
+      </div>
+
+      <h1 class="cs-title">ViTrip — Full-Stack AI Travel Companion PWA</h1>
+      <p class="cs-lead">
+        A mobile-first travel organizer that keeps itineraries, maps, and PDF vouchers readable offline — paired with a citation-backed AI assistant grounded strictly in each user's trip documents.
+      </p>
+
+      <div class="cs-meta">
+        <div class="cs-meta-cell">
+          <div class="cs-meta-k mono">Architecture</div>
+          <div class="cs-meta-v">Hexagonal + arch:check</div>
+        </div>
+        <div class="cs-meta-cell">
+          <div class="cs-meta-k mono">Verification</div>
+          <div class="cs-meta-v mono proof">75 unit tests · CI green</div>
+        </div>
+        <div class="cs-meta-cell">
+          <div class="cs-meta-k mono">Security</div>
+          <div class="cs-meta-v">8 SQL RLS + AES-256-GCM</div>
+        </div>
+        <div class="cs-meta-cell">
+          <div class="cs-meta-k mono">Live &amp; Code</div>
+          <div class="cs-meta-v" style="display:flex;gap:12px;">
+            <a class="link-accent" href="https://vi-trip.vercel.app/demo" target="_blank" rel="noopener noreferrer">Demo ↗</a>
+            <a class="link-muted" href="https://github.com/CoimbraVitor/ViTrip" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="cs-section">
+        <h2>1. Context &amp; Problem</h2>
+        <p>
+          During international trips, travelers juggle flight confirmations, hotel PDFs, and daily itineraries across emails and messaging apps — often needing exact check-in codes or booking numbers inside airports or border queues with poor signal.
+        </p>
+        <p>
+          Typical AI wrappers fall short in three real ways: they break offline, mix or hallucinate booking details when document search is not tightly scoped, and tangle UI/database SDK calls directly inside core business rules. ViTrip was engineered to solve all three with verifiable guardrails and a zero-login interactive demo (<a class="link-accent" href="https://vi-trip.vercel.app/demo" target="_blank" rel="noopener noreferrer">vi-trip.vercel.app/demo</a>) that requires zero tokens to evaluate.
+        </p>
+      </section>
+
+      <section class="cs-section">
+        <h2>2. Architecture &amp; Key Decisions</h2>
+        <p>
+          ViTrip applies <strong>Hexagonal Architecture (Ports &amp; Adapters)</strong> so business rules remain pure TypeScript with zero imports from Next.js, Supabase, or Gemini SDKs. Rather than relying on manual code reviews alone, an automated boundary check (<code>npm run arch:check</code>) runs in CI and blocks any PR that violates layer boundaries.
+        </p>
+
+        <div class="arch-svg-wrap" style="margin:18px 0;">
+          <svg
+            class="arch-svg"
+            viewBox="0 0 720 215"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Detailed ViTrip Hexagonal Architecture diagram showing App Router and PWA Service Worker calling Application Use Cases and Domain Core, which connect through Ports to Supabase RLS, pgvector RAG, and AES-256-GCM BYOK Gemini adapters"
+          >
+            <rect x="20" y="14" width="680" height="40" rx="6" stroke="var(--border-strong)" fill="var(--surface-2)" />
+            <text x="360" y="38" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">
+              Inbound Layer: Next.js 15 App Router · React 19 · Leaflet Maps · Service Worker Offline Travel Wallet
+            </text>
+
+            <line x1="360" y1="54" x2="360" y2="76" stroke="var(--accent)" stroke-width="1.6" />
+            <polygon points="355,71 365,71 360,78" fill="var(--accent)" />
+
+            <rect x="110" y="78" width="500" height="44" rx="6" stroke="var(--accent)" stroke-width="1.6" fill="var(--accent-soft)" />
+            <text x="360" y="98" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">
+              Domain Core &amp; Application Ports (Pure TypeScript)
+            </text>
+            <text x="360" y="114" text-anchor="middle" fill="var(--text-2)" font-family="JetBrains Mono, monospace" font-size="10.5">
+              Enforced in CI via npm run arch:check — zero outward framework imports
+            </text>
+
+            <line x1="210" y1="122" x2="128" y2="148" stroke="var(--border-strong)" stroke-width="1.3" />
+            <line x1="360" y1="122" x2="360" y2="148" stroke="var(--border-strong)" stroke-width="1.3" />
+            <line x1="510" y1="122" x2="592" y2="148" stroke="var(--border-strong)" stroke-width="1.3" />
+
+            <rect x="20" y="150" width="214" height="50" rx="6" stroke="var(--border)" fill="var(--surface-2)" />
+            <text x="127" y="171" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Supabase PostgreSQL</text>
+            <text x="127" y="187" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="10">Auth + 8 SQL RLS migrations</text>
+
+            <rect x="253" y="150" width="214" height="50" rx="6" stroke="var(--border)" fill="var(--surface-2)" />
+            <text x="360" y="171" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Scoped pgvector RAG</text>
+            <text x="360" y="187" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="10">unpdf → match_document_chunks</text>
+
+            <rect x="486" y="150" width="214" height="50" rx="6" stroke="var(--border)" fill="var(--surface-2)" />
+            <text x="593" y="171" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">BYOK &amp; Gemini Adapter</text>
+            <text x="593" y="187" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="10">AES-256-GCM + idempotency</text>
+          </svg>
+        </div>
+
+        <ul class="cs-list">
+          <li>
+            <strong>Grounded PDF RAG with Tenant Isolation:</strong> uploaded vouchers are extracted locally using <code>unpdf</code>, chunked, embedded, and queried via <code>match_document_chunks</code> filtered strictly by both <code>trip_id</code> and <code>user_id</code>. Responses include explicit citations to prevent hallucinated reservation details.
+          </li>
+          <li>
+            <strong>Real Data Security (RLS + BYOK):</strong> database access is protected by Row Level Security across 8 versioned SQL migrations. Bring-Your-Own-Key (BYOK) Gemini credentials are encrypted at rest with <strong>AES-256-GCM</strong> alongside idempotency guards on write flows.
+          </li>
+          <li>
+            <strong>Offline-First Travel Wallet:</strong> a Service Worker PWA layer caches trip itineraries and key voucher details so travelers can read essential info without mobile roaming.
+          </li>
+        </ul>
+
+        <div class="callout">
+          <div class="callout-title">Key Trade-off</div>
+          <p style="margin-bottom:0;">
+            Enforcing Hexagonal boundaries adds extra adapter boilerplate compared to calling Supabase directly inside Server Components. The trade-off pays off immediately: domain logic runs cleanly under fast unit tests (75 tests without spinning up a database) and prevents vendor lock-in.
+          </p>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2>3. Verification &amp; Proof</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Verification Layer</th>
+                <th>Implementation</th>
+                <th>Proof</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Architecture Boundaries</td>
+                <td>Automated import graph checker (<code>npm run arch:check</code>)</td>
+                <td class="mono proof-text">CI Enforced</td>
+              </tr>
+              <tr>
+                <td>Tenant Data Isolation</td>
+                <td>PostgreSQL Row Level Security policies</td>
+                <td class="mono proof-text">8 SQL Migrations</td>
+              </tr>
+              <tr>
+                <td>Secret Encryption</td>
+                <td>BYOK credentials encrypted at rest via AES-256-GCM + idempotency</td>
+                <td class="mono proof-text">Verified in Tests</td>
+              </tr>
+              <tr>
+                <td>Automated Test Suite</td>
+                <td>Unit tests across domain rules, RAG formatting, and crypto utilities</td>
+                <td class="mono proof-text">75 Tests Passing</td>
+              </tr>
+              <tr>
+                <td>Interactive Evaluation</td>
+                <td>Full demo experience without sign-up or LLM token spend</td>
+                <td class="mono"><a class="link-accent" href="https://vi-trip.vercel.app/demo" target="_blank" rel="noopener noreferrer">vi-trip.vercel.app/demo ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tag-row" style="margin-top:16px;">
+          <span class="tag">Next.js 15</span>
+          <span class="tag">React 19</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Tailwind CSS v4</span>
+          <span class="tag">Supabase (PostgreSQL / RLS / pgvector)</span>
+          <span class="tag">Gemini AI</span>
+          <span class="tag">unpdf</span>
+          <span class="tag">Leaflet</span>
+          <span class="tag">Service Worker PWA</span>
+        </div>
+      </section>
+
+      <CaseStudyNav
+        repoUrl="https://github.com/CoimbraVitor/ViTrip"
+        demoUrl="https://vi-trip.vercel.app/demo"
+        nextHref="/projects/grpc-x-rest"
+        nextTitle="gRPC vs. REST Benchmark"
+      />
+    </div>
+  </article>
+</BaseLayout>
