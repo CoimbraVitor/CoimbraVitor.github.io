@@ -60,47 +60,31 @@ import CaseStudyNav from '../../components/CaseStudyNav.astro';
           ViTrip applies <strong>Hexagonal Architecture (Ports &amp; Adapters)</strong> so business rules remain pure TypeScript with zero imports from Next.js, Supabase, or Gemini SDKs. Rather than relying on manual code reviews alone, an automated boundary check (<code>npm run arch:check</code>) runs in CI and blocks any PR that violates layer boundaries.
         </p>
 
-        <div class="arch-svg-wrap" style="margin:18px 0;">
-          <svg
-            class="arch-svg"
-            viewBox="0 0 720 215"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Detailed ViTrip Hexagonal Architecture diagram showing App Router and PWA Service Worker calling Application Use Cases and Domain Core, which connect through Ports to Supabase RLS, pgvector RAG, and AES-256-GCM BYOK Gemini adapters"
-          >
-            <rect x="20" y="14" width="680" height="40" rx="6" stroke="var(--border-strong)" fill="var(--surface-2)" />
-            <text x="360" y="38" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">
-              Inbound Layer: Next.js 15 App Router · React 19 · Leaflet Maps · Service Worker Offline Travel Wallet
-            </text>
-
-            <line x1="360" y1="54" x2="360" y2="76" stroke="var(--accent)" stroke-width="1.6" />
-            <polygon points="355,71 365,71 360,78" fill="var(--accent)" />
-
-            <rect x="110" y="78" width="500" height="44" rx="6" stroke="var(--accent)" stroke-width="1.6" fill="var(--accent-soft)" />
-            <text x="360" y="98" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">
-              Domain Core &amp; Application Ports (Pure TypeScript)
-            </text>
-            <text x="360" y="114" text-anchor="middle" fill="var(--text-2)" font-family="JetBrains Mono, monospace" font-size="10.5">
-              Enforced in CI via npm run arch:check — zero outward framework imports
-            </text>
-
-            <line x1="210" y1="122" x2="128" y2="148" stroke="var(--border-strong)" stroke-width="1.3" />
-            <line x1="360" y1="122" x2="360" y2="148" stroke="var(--border-strong)" stroke-width="1.3" />
-            <line x1="510" y1="122" x2="592" y2="148" stroke="var(--border-strong)" stroke-width="1.3" />
-
-            <rect x="20" y="150" width="214" height="50" rx="6" stroke="var(--border)" fill="var(--surface-2)" />
-            <text x="127" y="171" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Supabase PostgreSQL</text>
-            <text x="127" y="187" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="10">Auth + 8 SQL RLS migrations</text>
-
-            <rect x="253" y="150" width="214" height="50" rx="6" stroke="var(--border)" fill="var(--surface-2)" />
-            <text x="360" y="171" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Scoped pgvector RAG</text>
-            <text x="360" y="187" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="10">unpdf → match_document_chunks</text>
-
-            <rect x="486" y="150" width="214" height="50" rx="6" stroke="var(--border)" fill="var(--surface-2)" />
-            <text x="593" y="171" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">BYOK &amp; Gemini Adapter</text>
-            <text x="593" y="187" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="10">AES-256-GCM + idempotency</text>
-          </svg>
+        <div class="diagram-box" style="margin:18px 0;" role="img" aria-label="Detailed ViTrip Hexagonal Architecture diagram showing App Router and PWA Service Worker calling Domain Core and Ports, connected to Supabase RLS, pgvector RAG, and AES-256-GCM BYOK adapters">
+          <div class="diag-node">
+            <div class="diag-title">Inbound Layer: Next.js 15 App Router · React 19 · Leaflet · Offline PWA Travel Wallet</div>
+            <div class="diag-sub">Mobile-first UI + Service Worker offline document access</div>
+          </div>
+          <div class="diag-arrow" aria-hidden="true">↓</div>
+          <div class="diag-node diag-node-core">
+            <div class="diag-title">Domain Core &amp; Application Ports (Pure TypeScript)</div>
+            <div class="diag-sub">Enforced in CI via npm run arch:check — zero outward framework imports</div>
+          </div>
+          <div class="diag-arrow" aria-hidden="true">↓</div>
+          <div class="diag-adapters">
+            <div class="diag-node">
+              <div class="diag-title">Supabase PostgreSQL</div>
+              <div class="diag-sub">Auth + 8 SQL RLS migrations</div>
+            </div>
+            <div class="diag-node">
+              <div class="diag-title">Scoped pgvector RAG</div>
+              <div class="diag-sub">unpdf → match_document_chunks</div>
+            </div>
+            <div class="diag-node">
+              <div class="diag-title">BYOK &amp; Gemini Adapter</div>
+              <div class="diag-sub">AES-256-GCM + idempotency</div>
+            </div>
+          </div>
         </div>
 
         <ul class="cs-list">

@@ -57,38 +57,27 @@ import CaseStudyNav from '../../components/CaseStudyNav.astro';
           The backend separates offline data ingestion from online request routing. Official timing data is extracted via <strong>FastF1</strong> and stored in columnar <strong>Parquet</strong> files for fast structured lookups. Incoming user prompts pass through a Flask routing layer that directs factual queries to deterministic handlers and reserves the local Hugging Face model (<code>Qwen2.5-1.5B-Instruct</code>) for open-ended conversation.
         </p>
 
-        <div class="arch-svg-wrap" style="margin:18px 0;">
-          <svg
-            class="arch-svg"
-            viewBox="0 0 700 180"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Hybrid routing architecture showing User Question entering Flask Router, splitting into Deterministic Structured Query over FastF1 Parquet data or Local LLM Fallback with Qwen2.5-1.5B-Instruct"
-          >
-            <rect x="20" y="64" width="140" height="46" rx="6" stroke="var(--border-strong)" fill="var(--surface-2)" />
-            <text x="90" y="84" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Web Chat UI</text>
-            <text x="90" y="100" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="9.5">HTML / CSS / JS</text>
-
-            <line x1="160" y1="87" x2="198" y2="87" stroke="var(--accent)" stroke-width="1.5" />
-            <polygon points="193,83 193,91 200,87" fill="var(--accent)" />
-
-            <rect x="200" y="58" width="160" height="58" rx="6" stroke="var(--accent)" stroke-width="1.5" fill="var(--accent-soft)" />
-            <text x="280" y="82" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Flask Hybrid Router</text>
-            <text x="280" y="99" text-anchor="middle" fill="var(--text-2)" font-family="JetBrains Mono, monospace" font-size="9.5">Intent &amp; Entity Dispatch</text>
-
-            <!-- Top Path: Deterministic -->
-            <line x1="360" y1="74" x2="420" y2="42" stroke="var(--proof)" stroke-width="1.5" />
-            <rect x="422" y="16" width="258" height="52" rx="6" stroke="var(--proof-border)" fill="var(--proof-soft)" />
-            <text x="551" y="38" text-anchor="middle" fill="var(--proof)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Deterministic Structured Path</text>
-            <text x="551" y="54" text-anchor="middle" fill="var(--text-2)" font-family="JetBrains Mono, monospace" font-size="9.5">FastF1 → Parquet exact lookups (0% hallucination)</text>
-
-            <!-- Bottom Path: Local LLM -->
-            <line x1="360" y1="100" x2="420" y2="132" stroke="var(--border-strong)" stroke-width="1.5" />
-            <rect x="422" y="106" width="258" height="52" rx="6" stroke="var(--border)" fill="var(--surface-2)" />
-            <text x="551" y="128" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Local LLM Fallback Path</text>
-            <text x="551" y="144" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="9.5">Hugging Face Qwen2.5-1.5B-Instruct (open Q&amp;A)</text>
-          </svg>
+        <div class="diagram-box" style="margin:18px 0;" role="img" aria-label="Hybrid routing architecture showing User Question entering Flask Router, splitting into Deterministic Structured Query over FastF1 Parquet data or Local LLM Fallback with Qwen2.5-1.5B-Instruct">
+          <div class="diag-node">
+            <div class="diag-title">Web Chat UI (HTML / CSS / JavaScript)</div>
+            <div class="diag-sub">User prompt submitted to backend API</div>
+          </div>
+          <div class="diag-arrow" aria-hidden="true">↓</div>
+          <div class="diag-node diag-node-core">
+            <div class="diag-title">Flask Hybrid Router</div>
+            <div class="diag-sub">Classifies objective race stats vs. open-ended questions</div>
+          </div>
+          <div class="diag-arrow" aria-hidden="true">↓</div>
+          <div class="diag-split-2">
+            <div class="diag-node diag-node-proof">
+              <div class="diag-title diag-title-proof">Deterministic Structured Path</div>
+              <div class="diag-sub">FastF1 → Parquet exact lookups (0% hallucination)</div>
+            </div>
+            <div class="diag-node">
+              <div class="diag-title">Local LLM Fallback Path</div>
+              <div class="diag-sub">Hugging Face Qwen2.5-1.5B-Instruct (open Q&amp;A)</div>
+            </div>
+          </div>
         </div>
 
         <div class="callout">

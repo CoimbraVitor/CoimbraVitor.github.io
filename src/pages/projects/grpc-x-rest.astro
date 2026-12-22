@@ -57,45 +57,40 @@ import CaseStudyNav from '../../components/CaseStudyNav.astro';
           Both servers and clients are implemented in <strong>Go 1.24</strong> using identical deterministic payloads and high-resolution monotonic timing (<code>mach_absolute_time</code> / <code>QueryPerformanceCounter</code>). Raw latency distributions are then validated in Python using <strong>Kolmogorov-Smirnov</strong> (normality), <strong>Levene</strong> (homogeneity of variance), <strong>Mann-Whitney U</strong>, and <strong>Kruskal-Wallis</strong> tests.
         </p>
 
-        <div class="arch-svg-wrap" style="margin:18px 0;">
-          <svg
-            class="arch-svg"
-            viewBox="0 0 700 185"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Empirical comparison summary showing a practical tie at 1 KB (0.0405 ms vs 0.0403 ms) and a 60.6% to 62.8% latency advantage for gRPC across 100 KB, 1 MB, and 4 MB payloads"
-          >
-            <text x="20" y="24" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">
-              EMPIRICAL LATENCY ADVANTAGE BY PAYLOAD TIER (8,000 OBSERVATIONS)
-            </text>
+        <div class="diagram-box mono" style="margin:18px 0;" role="img" aria-label="Empirical comparison summary showing a practical tie at 1 KB (0.0405 ms vs 0.0403 ms) and a 60.6% to 62.8% latency advantage for gRPC across 100 KB, 1 MB, and 4 MB payloads">
+          <div class="visual-caption" style="margin-bottom:2px;">Empirical Latency Comparison (8,000 Observations)</div>
 
-            <!-- 1 KB -->
-            <text x="20" y="60" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">1 KB</text>
-            <rect x="95" y="47" width="220" height="10" rx="3" fill="var(--text-3)" opacity="0.55" />
-            <rect x="95" y="60" width="221" height="10" rx="3" fill="var(--accent)" />
-            <text x="330" y="62" fill="var(--text-2)" font-family="JetBrains Mono, monospace" font-size="11">
-              Practical tie: gRPC 0.0405 ms vs REST 0.0403 ms
-            </text>
+          <div class="diag-node" style="text-align:left;">
+            <div class="diag-title" style="margin-bottom:6px;">1 KB Payload — Practical Tie</div>
+            <div class="bench-row">
+              <span>REST</span>
+              <div class="bench-track"><div class="bench-bar-rest"></div></div>
+              <span style="text-align:right;">0.0403 ms</span>
+            </div>
+            <div class="bench-row">
+              <span style="color:var(--accent);font-weight:600;">gRPC</span>
+              <div class="bench-track"><div class="bench-bar-tie"></div></div>
+              <span style="text-align:right;color:var(--accent);font-weight:600;">0.0405 ms</span>
+            </div>
+          </div>
 
-            <!-- 100 KB - 4 MB -->
-            <text x="20" y="114" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">100 KB</text>
-            <text x="20" y="130" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="10">to 4 MB</text>
+          <div class="diag-node" style="text-align:left;">
+            <div class="diag-title" style="margin-bottom:6px;">100 KB – 4 MB Payloads — Decisive gRPC Advantage (p &lt; 0.0001)</div>
+            <div class="bench-row">
+              <span>REST</span>
+              <div class="bench-track"><div class="bench-bar-rest"></div></div>
+              <span style="text-align:right;">1.00x</span>
+            </div>
+            <div class="bench-row">
+              <span style="color:var(--accent);font-weight:600;">gRPC</span>
+              <div class="bench-track"><div class="bench-bar-grpc"></div></div>
+              <span style="text-align:right;color:var(--accent);font-weight:600;">-62.8%</span>
+            </div>
+          </div>
 
-            <rect x="95" y="102" width="320" height="12" rx="3" fill="var(--text-3)" opacity="0.55" />
-            <text x="426" y="112" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="10.5">REST (HTTP/1.1 + JSON) — 1.00x baseline</text>
-
-            <rect x="95" y="120" width="122" height="12" rx="3" fill="var(--accent)" />
-            <text x="228" y="130" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">
-              gRPC (HTTP/2 + Protobuf) — 60.6% to 62.8% faster (p &lt; 0.0001)
-            </text>
-
-            <!-- Wire payload savings -->
-            <rect x="20" y="150" width="660" height="24" rx="4" fill="var(--surface-2)" stroke="var(--border-subtle)" />
-            <text x="350" y="166" text-anchor="middle" fill="var(--text-2)" font-family="JetBrains Mono, monospace" font-size="10.5">
-              Protobuf binary wire encoding reduced serialized payload size by 29%–30% compared to JSON
-            </text>
-          </svg>
+          <div class="diag-sub" style="text-align:center;padding-top:2px;">
+            Protobuf binary encoding reduced wire payload size by 29%–30% compared to JSON
+          </div>
         </div>
 
         <div class="table-wrap">

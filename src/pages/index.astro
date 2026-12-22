@@ -18,9 +18,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="#projects">Explore Case Studies ↓</a>
-          <a class="btn-outline" href="https://github.com/CoimbraVitor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a class="btn-outline" href="https://www.linkedin.com/in/coimbra-vitor/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a class="btn-outline" href="mailto:vitinhocoimbra81@gmail.com">Email ↗</a>
+          <div class="hero-contact-links">
+            <a class="btn-outline" href="https://github.com/CoimbraVitor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="btn-outline" href="https://www.linkedin.com/in/coimbra-vitor/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="btn-outline" href="mailto:vitinhocoimbra81@gmail.com">Email ↗</a>
+          </div>
         </div>
         <p class="hero-location mono">Juiz de Fora, MG — Brazil</p>
       </div>
@@ -113,44 +115,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <span>arch:check</span>
           </div>
 
-          <div class="arch-svg-wrap">
-            <svg
-              class="arch-svg"
-              viewBox="0 0 420 178"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              role="img"
-              aria-label="ViTrip Hexagonal Architecture showing Next.js PWA UI connected to Domain Core and Ports, with Supabase RLS, pgvector RAG, and AES-256-GCM BYOK adapters"
-            >
-              <rect x="10" y="10" width="400" height="34" rx="5" stroke="var(--border-strong)" fill="var(--surface-2)" />
-              <text x="210" y="31" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">
-                Next.js 15 App Router · Offline PWA Travel Wallet
-              </text>
-
-              <line x1="210" y1="44" x2="210" y2="62" stroke="var(--accent)" stroke-width="1.5" />
-              <polygon points="206,58 214,58 210,64" fill="var(--accent)" />
-
-              <rect x="52" y="64" width="316" height="36" rx="5" stroke="var(--accent)" stroke-width="1.5" fill="var(--accent-soft)" />
-              <text x="210" y="86" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">
-                Domain Core &amp; Ports (Zero Framework Imports)
-              </text>
-
-              <line x1="115" y1="100" x2="72" y2="122" stroke="var(--border-strong)" stroke-width="1.2" />
-              <line x1="210" y1="100" x2="210" y2="122" stroke="var(--border-strong)" stroke-width="1.2" />
-              <line x1="305" y1="100" x2="348" y2="122" stroke="var(--border-strong)" stroke-width="1.2" />
-
-              <rect x="10" y="124" width="124" height="42" rx="5" stroke="var(--border)" fill="var(--surface-2)" />
-              <text x="72" y="143" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">Supabase + RLS</text>
-              <text x="72" y="157" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="9">8 SQL migrations</text>
-
-              <rect x="148" y="124" width="124" height="42" rx="5" stroke="var(--border)" fill="var(--surface-2)" />
-              <text x="210" y="143" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">pgvector RAG</text>
-              <text x="210" y="157" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="9">unpdf + citations</text>
-
-              <rect x="286" y="124" width="124" height="42" rx="5" stroke="var(--border)" fill="var(--surface-2)" />
-              <text x="348" y="143" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">BYOK Crypto</text>
-              <text x="348" y="157" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="9">AES-256-GCM</text>
-            </svg>
+          <!-- Responsive HTML/CSS Architecture Diagram (crystal clear on desktop & 360px mobile) -->
+          <div class="diagram-box" role="img" aria-label="ViTrip Hexagonal Architecture: Next.js PWA UI connected to Domain Core and Ports, backed by Supabase RLS, pgvector RAG, and AES-256-GCM BYOK adapters">
+            <div class="diag-node">
+              <div class="diag-title">Next.js 15 App Router · Offline PWA</div>
+              <div class="diag-sub">React 19 · Leaflet Maps · Travel Wallet</div>
+            </div>
+            <div class="diag-arrow" aria-hidden="true">↓</div>
+            <div class="diag-node diag-node-core">
+              <div class="diag-title">Domain Core &amp; Ports (Pure TS)</div>
+              <div class="diag-sub">Zero framework imports · CI boundary gate</div>
+            </div>
+            <div class="diag-arrow" aria-hidden="true">↓</div>
+            <div class="diag-adapters">
+              <div class="diag-node">
+                <div class="diag-title">Supabase RLS</div>
+                <div class="diag-sub">8 SQL migrations</div>
+              </div>
+              <div class="diag-node">
+                <div class="diag-title">pgvector RAG</div>
+                <div class="diag-sub">unpdf + citations</div>
+              </div>
+              <div class="diag-node">
+                <div class="diag-title">BYOK Crypto</div>
+                <div class="diag-sub">AES-256-GCM</div>
+              </div>
+            </div>
           </div>
 
           <div class="mini-specs mono">
@@ -268,10 +258,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
           <div class="card-visual-box mono">
             <div class="visual-caption">Verified Pattern Coverage</div>
-            <div style="display:flex;justify-content:space-between;color:var(--text);font-weight:600;font-size:11.5px;">
-              <span>5 Creational</span>
-              <span>7 Structural</span>
-              <span>11 Behavioral</span>
+            <div class="gof-grid">
+              <span class="gof-pill">5 Creational</span>
+              <span class="gof-pill">7 Structural</span>
+              <span class="gof-pill">11 Behavioral</span>
             </div>
           </div>
 
